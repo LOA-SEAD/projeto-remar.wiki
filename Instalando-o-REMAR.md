@@ -25,7 +25,7 @@ sudo apt-get update
 sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java7-installer oracle-java7-set-default ant
 npm install --global electron-packager
 ```
-_A senha informada ao instalador do MySQL deve ser respeitar a nota presente no começo deste artigo._
+_A senha informada ao instalador do MySQL dev respeitar a nota presente no começo deste artigo._
 
 Crie a database `REMAR` no MySQL: 
 ```
