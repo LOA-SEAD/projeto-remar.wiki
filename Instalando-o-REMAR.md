@@ -1,0 +1,95 @@
+Este documento descreve os passos necessários para instalar e configurar uma versão do REMAR em ambiente de produção. O servidor deve estar rodando **Ubuntu 14.04 LTS**.
+
+Nota: `<SENHA>` deve ter o mesmo valor em todos os comandos utilizados (ou seja, a senha do usuário `admin` no REMAR, do `root` no Tomcat/MySQL/MongoDB deve ser a mesma).
+
+
+Adicione a seguinte chave GPG pública do MongoDB e adicione-o a lista de pacotes disponíveis no `apt-get`:
+```
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
+echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
+```
+
+Adicione o PPA da Oracle:
+```
+sudo add-apt-repository ppa:webupd8team/java
+```
+
+Execute o script de setup do Node.js:
+```
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+```
+
+Instale as seguintes dependências:
+```
+sudo apt-get update
+sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java7-installer oracle-java7-set-default ant
+npm install --global electron-packager
+```
+_A senha informada ao instalador do MySQL deve ser respeitar a nota presente no começo deste artigo._
+
+Crie a database `REMAR` no MySQL: 
+```
+mysql -uroot -p -e "create database remar"
+```
+
+Crie um usuário `root` no MongoDB e ative a autenticação:
+```
+mongo admin --eval "db.createUser({user: 'root', pwd: '<SENHA>', roles: [{role: 'root', db: 'admin'}]});"
+sudo sh -c '(echo "security:"; echo "  authorization: enabled";) >> /etc/mongod.conf'
+sudo service mongod restart
+```
+
+Crie as pastas `/dev-tools`e `/srv`, e obtenha as permissões necessárias para escrita/leitura:
+```
+sudo mkdir -p /dev-tools /srv
+sudo chown $(whoami) /dev-tools /srv
+```
+
+Baixe o Tomcat `v7.0.70`:
+```
+cd /srv
+wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-7/v7.0.70/bin/apache-tomcat-7.0.70.zip
+unzip apache-tomcat-7.0.70.zip
+mv apache-tomcat-7.0.70 tomcat && rm apache-tomcat-7.0.70.zip
+chmod +x tomcat/bin/catalina.sh
+```
+
+Crie um usuário `root`: 
+```
+echo "  <user username="root" password="<SENHA>" roles="tomcat, manager-gui, admin-script, admin-gui, manager-script, manager-jmx"/>" >> tomcat/conf/tomcat-users.xml
+```
+
+Baixe o Android SDK e instale os pacotes necessários:
+```
+cd /dev-tools
+wget https://dl.google.com/android/android-sdk_r24.4.1-linux.tgz
+tar -zxvf android-sdk_r24.4.1-linux.tgz
+mv android-sdk-linux/ android && rm rm android-sdk_r24.4.1-linux.tgz
+android/tools/android update sdk --no-ui --filter tools,platform-tools,build-tools-24.0.1,android-22
+```
+
+Clone o repositório do REMAR:
+```
+cd /srv
+git clone https://github.com/loa-sead/projeto-remar source
+```
+
+Crie o arquivo `/srv/source/ProjetoREMAR/grails-app/conf/env.properties` de acordo com o seu ambiente:
+```
+users.password=<SENHA>
+dataSource.username=USERNAME_MYSQL_MONGO
+dataSource.password=<SENHA>
+recaptchaSecret=RECAPTCHA_SECRET
+sendGridApiKey=SENDGRID_API_KEY
+```
+_A key do reCAPTCHA você pode obter gratuitamente [neste link](https://www.google.com/recaptcha/intro/index.html)._
+
+_A key do SendGrid você pode obter gratuitamente criando uma conta em https://sendgrid.com_
+
+Instale o Grails 2.4.5: 
+```
+curl -s get.sdkman.io | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install grails 2.4.5
+```
+
