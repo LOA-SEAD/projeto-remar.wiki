@@ -22,7 +22,7 @@ curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 Instale as seguintes dependências:
 ```
 sudo apt-get update
-sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java7-installer oracle-java7-set-default ant
+sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java8-installer oracle-java8-set-default ant
 npm install --global electron-packager
 ```
 _A senha informada ao instalador do MySQL deve respeitar a nota presente no começo deste artigo._
@@ -93,3 +93,20 @@ source "$HOME/.sdkman/bin/sdkman-init.sh"
 sdk install grails 2.4.5
 ```
 
+Compile o REMAR e copie o `.war` para a pasta `webapps` do tomcat:
+```
+cd /srv/source/ProjetoREMAR
+cp target/*.war /srv/tomcat/webapps/ROOT.war
+```
+
+Remova os aplicativos padrões que acompanham o Tomcat:
+```
+cd /srv/tomcat/webapps
+rm -r docs examples ROOT
+```
+
+Inicialize o Tomcat:
+```
+cd /srv/tomcat
+bin/catalina.sh start
+```
