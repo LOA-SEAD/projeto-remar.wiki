@@ -115,6 +115,12 @@ cd /srv/tomcat/webapps
 rm -r docs examples ROOT
 ```
 
+Redirecione todo o tráfego da porta `80` para a `8080` adicionando as seguintes linhas ao arquivo `/etc/rc.local`:
+```
+iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to 8080
+iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080
+```
+
 Inicialize o Tomcat:
 ```
 cd /srv/tomcat
