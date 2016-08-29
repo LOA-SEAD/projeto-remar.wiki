@@ -56,7 +56,7 @@ chmod +x tomcat/bin/catalina.sh
 
 Crie um usuário `root`: 
 ```
-echo "  <user username="root" password="<SENHA>" roles="tomcat, manager-gui, admin-script, admin-gui, manager-script, manager-jmx"/>" >> tomcat/conf/tomcat-users.xml
+echo '  <user username="root" password="<SENHA>" roles="tomcat, manager-gui, admin-script, admin-gui, manager-script, manager-jmx"/>' >> tomcat/conf/tomcat-users.xml
 ```
 
 Baixe o Android SDK e instale os pacotes necessários:
