@@ -54,9 +54,9 @@ mv apache-tomcat-7.0.70 tomcat && rm apache-tomcat-7.0.70.zip
 chmod +x tomcat/bin/catalina.sh
 ```
 
-Crie um usuário `root`: 
+Crie um usuário `root` no arquivo `/srv/tomcat/conf/tomcat-users.xml`: 
 ```
-echo '  <user username="root" password="<SENHA>" roles="tomcat, manager-gui, admin-script, admin-gui, manager-script, manager-jmx"/>' >> tomcat/conf/tomcat-users.xml
+<user username="root" password="<SENHA>" roles="tomcat, manager-gui, admin-script, admin-gui, manager-script, manager-jmx"/>
 ```
 
 Baixe o Android SDK e instale os pacotes necessários:
