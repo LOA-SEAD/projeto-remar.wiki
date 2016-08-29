@@ -23,7 +23,7 @@ Instale as seguintes dependências:
 ```
 sudo apt-get update
 sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java8-installer oracle-java8-set-default ant wget curl
-npm install --global electron-packager
+sudo npm install --global electron-packager
 ```
 _A senha informada ao instalador do MySQL deve respeitar a nota presente no começo deste artigo._
 
