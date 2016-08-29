@@ -64,7 +64,7 @@ Baixe o Android SDK e instale os pacotes necessários:
 cd /dev-tools
 wget https://dl.google.com/android/android-sdk_r24.4.1-linux.tgz
 tar -zxvf android-sdk_r24.4.1-linux.tgz
-mv android-sdk-linux/ android && rm rm android-sdk_r24.4.1-linux.tgz
+mv android-sdk-linux/ android && rm android-sdk_r24.4.1-linux.tgz
 android/tools/android update sdk --no-ui --filter tools,platform-tools,build-tools-24.0.1,android-22
 ```
 
@@ -105,6 +105,7 @@ sdk install grails 2.4.5
 Compile o REMAR e copie o `.war` para a pasta `webapps` do tomcat:
 ```
 cd /srv/source/ProjetoREMAR
+grails war
 cp target/*.war /srv/tomcat/webapps/ROOT.war
 ```
 
