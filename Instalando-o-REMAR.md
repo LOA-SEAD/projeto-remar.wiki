@@ -82,6 +82,11 @@ Clone o repositório do REMAR:
 cd /srv
 git clone https://github.com/loa-sead/projeto-remar source
 ```
+Caso deseje realizar o deploy dos modelos de jogos:
+```
+git submodule init
+git submodule update --recursive
+```
 
 Crie o arquivo `/srv/source/ProjetoREMAR/grails-app/conf/env.properties` de acordo com o seu ambiente:
 ```
