@@ -82,7 +82,7 @@ Clone o repositório do REMAR:
 cd /srv
 git clone https://github.com/loa-sead/projeto-remar source
 ```
-Caso deseje realizar o deploy dos modelos de jogos:
+Sincronize com o repositório do código-fonte dos jogos:
 ```
 git submodule init
 git submodule update --recursive
