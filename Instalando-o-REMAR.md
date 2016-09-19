@@ -84,6 +84,7 @@ git clone https://github.com/loa-sead/projeto-remar source
 ```
 Sincronize com o repositório do código-fonte dos jogos:
 ```
+cd source
 git submodule init
 git submodule update --recursive
 ```
