@@ -13,6 +13,11 @@ Adicione o PPA da Oracle:
 ```
 sudo add-apt-repository ppa:webupd8team/java
 ```
+Adicione o PPA da Wine:
+```
+sudo dpkg --add-architecture i386 
+sudo add-apt-repository ppa:wine/wine-builds
+```
 
 Execute o script de setup do Node.js:
 ```
@@ -22,7 +27,8 @@ curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 Instale as seguintes dependências:
 ```
 sudo apt-get update
-sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java8-installer oracle-java8-set-default ant wget curl
+sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java8-installer oracle-java8-set-default ant wget curl 
+sudo apt-get -y install --install-recommends winehq-devel
 sudo npm install --global electron-packager
 ```
 _A senha informada ao instalador do MySQL deve respeitar a nota presente no começo deste artigo._
