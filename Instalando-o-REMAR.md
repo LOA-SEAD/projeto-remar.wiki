@@ -35,17 +35,6 @@ mongo admin --eval "db.createUser({user: 'root', pwd: '<SENHA>', roles: [{role: 
 sudo sh -c '(echo "security:"; echo "  authorization: enabled";) >> /etc/mongod.conf'
 sudo service mongod restart
 ```
-Instale o Wine:
-```
-sudo dpkg --add-architecture i386
-sudo apt-get update
-sudo apt-get dist-upgrade
-sudo apt-get install libgtk2.0-0:i386 libpangox-1.0-0:i386 libpangoxft-1.0-0:i386 libidn11:i386 libglu1-mesa:i386
-sudo add-apt-repository ppa:wine/wine-builds
-sudo apt-get update
-sudo apt-get install --install-recommends winehq-devel
-```
-
 Crie as pastas `/dev-tools`e `/srv`, e obtenha as permissões necessárias para escrita/leitura:
 ```
 sudo mkdir -p /dev-tools /srv
