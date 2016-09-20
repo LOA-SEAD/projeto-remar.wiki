@@ -13,22 +13,14 @@ Adicione o PPA da Oracle:
 ```
 sudo add-apt-repository ppa:webupd8team/java
 ```
-Adicione o PPA da Wine:
-```
-sudo dpkg --add-architecture i386 
-sudo add-apt-repository ppa:wine/wine-builds
-```
-
 Execute o script de setup do Node.js:
 ```
 curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 ```
-
 Instale as seguintes dependências:
 ```
 sudo apt-get update
 sudo apt-get -y install git zip mysql-server mongodb-org nodejs oracle-java8-installer oracle-java8-set-default ant wget curl 
-sudo apt-get -y install --install-recommends winehq-devel
 sudo npm install --global electron-packager
 ```
 _A senha informada ao instalador do MySQL deve respeitar a nota presente no começo deste artigo._
@@ -37,12 +29,21 @@ Crie a database `REMAR` no MySQL:
 ```
 mysql -uroot -p -e "create database remar"
 ```
-
 Crie um usuário `root` no MongoDB e ative a autenticação:
 ```
 mongo admin --eval "db.createUser({user: 'root', pwd: '<SENHA>', roles: [{role: 'root', db: 'admin'}]});"
 sudo sh -c '(echo "security:"; echo "  authorization: enabled";) >> /etc/mongod.conf'
 sudo service mongod restart
+```
+Instale o Wine:
+```
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get install libgtk2.0-0:i386 libpangox-1.0-0:i386 libpangoxft-1.0-0:i386 libidn11:i386 libglu1-mesa:i386
+sudo add-apt-repository ppa:wine/wine-builds
+sudo apt-get update
+sudo apt-get install --install-recommends winehq-devel
 ```
 
 Crie as pastas `/dev-tools`e `/srv`, e obtenha as permissões necessárias para escrita/leitura:
