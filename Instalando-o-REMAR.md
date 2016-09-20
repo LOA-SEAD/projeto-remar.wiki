@@ -97,6 +97,21 @@ _A key do reCAPTCHA você pode obter gratuitamente [neste link](https://www.goog
 
 _A key do SendGrid você pode obter gratuitamente criando uma conta em https://sendgrid.com_
 
+Crie o arquivo `/srv/source/ProjetoREMAR/grails-app/conf/env-dspace.properties` de acordo com o seu ambiente:
+```
+users.password=<SENHA>
+dataSource.username=USERNAME_MYSQL_MONGO
+dataSource.password=<SENHA>
+recaptchaSecret=RECAPTCHA_SECRET
+sendGridApiKey=SENDGRID_API_KEY
+
+dspace.mainCommunityId=<ID da comunidade REMAR no DSpace>
+dspace.restUrl=<URL do REST do DSpace>
+dspace.jspuiUrl=<URL do JSPui do DSpace>
+dspace.email=<email(login) do DSpace>
+dspace.password=<password do login informado>
+```
+
 Instale o Grails 2.4.5: 
 ```
 curl -s get.sdkman.io | bash
