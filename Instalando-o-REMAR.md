@@ -61,7 +61,7 @@ cd /dev-tools
 wget https://dl.google.com/android/android-sdk_r24.4.1-linux.tgz
 tar -zxvf android-sdk_r24.4.1-linux.tgz
 mv android-sdk-linux/ android && rm android-sdk_r24.4.1-linux.tgz
-android/tools/android update sdk --no-ui --filter tools,platform-tools,build-tools-24.0.2,android-22
+android/tools/android update sdk --no-ui --filter tools,platform-tools,build-tools-24.0.3,android-22
 ```
 
 Baixe o crosswalk:
