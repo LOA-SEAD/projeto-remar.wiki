@@ -54,6 +54,12 @@ Crie um usuário `root` no arquivo `/srv/tomcat/conf/tomcat-users.xml`:
 ```
 <user username="root" password="<SENHA>" roles="tomcat, manager-gui, admin-script, admin-gui, manager-script, manager-jmx"/>
 ```
+Edite o arquivo `/srv/tomcat/conf/server.xml` para alterar a URIEncoding:
+```
+<Connector port="8080" protocol="HTTP/1.1"
+              connectionTimeout="20000"
+              redirectPort="8443" URIEncoding="UTF-8"/>
+```
 
 Baixe o Android SDK e instale os pacotes necessários:
 ```
