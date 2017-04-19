@@ -44,9 +44,9 @@ sudo chown $(whoami) /dev-tools /srv
 Baixe o Tomcat `v7.0.70`:
 ```
 cd /srv
-wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-7/v7.0.75/bin/apache-tomcat-7.0.75.zip
-unzip apache-tomcat-7.0.75.zip
-mv apache-tomcat-7.0.75 tomcat && rm apache-tomcat-7.0.75.zip
+wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-7/v7.0.75/bin/apache-tomcat-7.0.77.zip
+unzip apache-tomcat-7.0.77.zip
+mv apache-tomcat-7.0.77 tomcat && rm apache-tomcat-7.0.77.zip
 chmod +x tomcat/bin/catalina.sh
 ```
 
