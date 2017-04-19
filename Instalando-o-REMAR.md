@@ -44,9 +44,9 @@ sudo chown $(whoami) /dev-tools /srv
 Baixe o Tomcat `v7.0.70`:
 ```
 cd /srv
-wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-7/v7.0.72/bin/apache-tomcat-7.0.72.zip
-unzip apache-tomcat-7.0.72.zip
-mv apache-tomcat-7.0.72 tomcat && rm apache-tomcat-7.0.72.zip
+wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-7/v7.0.75/bin/apache-tomcat-7.0.75.zip
+unzip apache-tomcat-7.0.75.zip
+mv apache-tomcat-7.0.75 tomcat && rm apache-tomcat-7.0.75.zip
 chmod +x tomcat/bin/catalina.sh
 ```
 
@@ -67,9 +67,9 @@ cd /dev-tools
 wget https://dl.google.com/android/android-sdk_r24.4.1-linux.tgz
 tar -zxvf android-sdk_r24.4.1-linux.tgz
 mv android-sdk-linux/ android && rm android-sdk_r24.4.1-linux.tgz
-android/tools/android update sdk --no-ui --filter tools,platform-tools,build-tools-24.0.3,android-22
+android/tools/android update sdk --no-ui --filter tools,platform-tools,build-tools-25.0.2,android-22
 cd android/build-tools
-ln -s 24.0.3 current
+ln -s 25.0.2 current
 ```
 
 Baixe o crosswalk:
