@@ -41,7 +41,7 @@ sudo mkdir -p /dev-tools /srv
 sudo chown $(whoami) /dev-tools /srv
 ```
 
-Baixe o Tomcat `v7.0.70`:
+Baixe o Tomcat `v7.0.77`:
 ```
 cd /srv
 wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-7/v7.0.77/bin/apache-tomcat-7.0.77-deployer.zip
