@@ -144,5 +144,144 @@ iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080
 Inicialize o Tomcat:
 ```
 cd /srv/tomcat
+
+=======================================
+Atualização do Ubuntu
+=======================================
+sudo apt-get update
+
+sudo apt-get upgrade
+
+=======================================
+Instalação do Java e Git
+=======================================
+
+sudo add-apt-repository ppa:webupd8team/java
+
+sudo apt-get update
+
+sudo apt-get -y install git zip oracle-java8-installer oracle-java8-set-default
+
+=======================================
+Configurar JAVA_HOME
+=======================================
+
+sed -i '$ a export JAVA_HOME=/usr/lib/jvm/java-8-oracle' ~/.bashrc
+
+=======================================
+Instalação do Grails
+=======================================
+
+curl -s get.sdkman.io | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install grails 2.4.5
+
+=======================================
+Instalação do Docker
+
+https://www.digitalocean.com/community/tutorials/como-instalar-e-usar-o-docker-no-ubuntu-16-04-pt
+=======================================
+
+sudo apt-get update && sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+
+sudo apt-add-repository 'deb https://apt.dockerproject.org/repo ubuntu-xenial main' && sudo apt-get update
+
+sudo apt-get install -y docker-engine
+
+sudo systemctl status docker
+
+docker --version
+
+=======================================
+Instalação do Docker Compose
+
+https://docs.docker.com/compose/install/
+=======================================
+
+sudo -i
+
+<root> curl -L https://github.com/docker/compose/releases/download/1.12.0/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+
+<root> exit
+
+sudo chmod +x /usr/local/bin/docker-compose
+
+docker-compose --version
+
+=======================================
+Instalação do Docker Convoy
+
+https://github.com/rancher/convoy
+=======================================
+
+wget https://github.com/rancher/convoy/releases/download/v0.5.0/convoy.tar.gz
+
+tar xvzf convoy.tar.gz
+
+sudo cp convoy/convoy convoy/convoy-pdata_tools /usr/local/bin/
+
+sudo mkdir -p /etc/docker/plugins/
+
+sudo bash -c 'echo "unix:///var/run/convoy/convoy.sock" > /etc/docker/plugins/convoy.spec'
+
+truncate -s 100G data.vol
+
+truncate -s 1G metadata.vol
+
+(para verificar os já configurados: sudo losetup -a)
+
+sudo losetup /dev/loop5 data.vol
+
+sudo losetup /dev/loop6 metadata.vol
+
+sudo convoy daemon --drivers devicemapper --driver-opts dm.datadev=/dev/loop5 --driver-opts dm.metadatadev=/dev/loop6
+
+=======================================
+Clone do repositório REMAR
+=======================================
+
+git clone https://github.com/LOA-SEAD/projeto-remar.git
+
+=======================================
+Docker-Compose
+=======================================
+
+mkdir volume_docker_remar electron_docker
+
+*LEMBRAR DO MANAGER NO volume_docker_remar*
+
+cd projeto-remar/Docker
+
+Alterar o arquivo .env (usuário e senha) (caso queira)
+
+sudo docker-compose up
+
+=======================================
+Compilação Projeto REMAR
+=======================================
+
+cd projeto-remar
+
+git submodule init
+git submodule update --recursive
+
+criar o arquivo ProjetoREMAR/grails-app/conf/env.properties baseado no env-template.properties
+
+grails clean
+
+grails war
+
+sudo cp target/SanjaRunner-0.1.war  ~/volume_docker_remar/SanjaRunner.war
+
+(REMAR): cp target/ProjetoREMAR-0.1.war ~/volume_docker_remar/ROOT.war
+
+==========================================
+ENTRAR EM UM DOCKER
+========================================
+sudo docker exec -it docker_remar_1 bash
+
+(Para o MySQL)
+mysql --host=mysql -uroot -proot
+ctrl+D para desconectar (mysql e docker)
 bin/catalina.sh start
 ```
