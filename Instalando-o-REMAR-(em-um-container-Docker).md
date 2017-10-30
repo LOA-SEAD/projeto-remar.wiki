@@ -1,6 +1,6 @@
 Este documento descreve os passos necessários para instalar e configurar uma versão do REMAR em ambiente de produção utilizando um container Docker. O Docker possibilita o empacotamento de uma aplicação ou ambiente inteiro dentro de um container, e a partir desse momento o ambiente inteiro torna-se portável para qualquer outro Host que contenha o Docker instalado.
 
-Na descrição do passo a passo desse material foi utilizado uma máquina rodando **Ubuntu 16.04 LTS**. Porém acredita-se que devido a utilização do Docker, outros sistemas operacionais também podem ser utilizados.
+Na descrição do passo a passo desse material foi utilizado uma máquina rodando **Ubuntu 16.04 LTS**. 
 
 Nota: `<SENHA>` deve ter o mesmo valor em todos os comandos utilizados (ou seja, a senha do usuário `admin` no REMAR, do `root` no Tomcat/MySQL/MongoDB deve ser a mesma).
 
