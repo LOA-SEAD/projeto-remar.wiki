@@ -1,8 +1,94 @@
-Este documento descreve os passos necessários para instalar e configurar uma versão do REMAR em ambiente de produção utilizando um container Docker. O Docker possibilita o empacotamento de uma aplicação ou ambiente inteiro dentro de um container, e a partir desse momento o ambiente inteiro torna-se portável para qualquer outro Host que contenha o Docker instalado.
+Este documento descreve os passos necessários para instalar e configurar uma versão do **REMAR** em ambiente de produção utilizando um container **Docker**. Na descrição do passo a passo desse documento foi utilizado uma máquina rodando **Ubuntu 16.04 LTS**. Porém acredita-se que esses passos possam ser replicados em outros ambientes pois o Docker possibilita o empacotamento de uma aplicação ou ambiente inteiro dentro de um container, e a partir desse momento o ambiente inteiro torna-se portável para qualquer outro Host que contenha o Docker instalado.
 
-Na descrição do passo a passo desse material foi utilizado uma máquina rodando **Ubuntu 16.04 LTS**. 
+**Nota**: `<SENHA>` deve ter o mesmo valor em todos os comandos utilizados (ou seja, a senha do usuário `admin` no REMAR, do `root` no Tomcat/MySQL/MongoDB deve ser a mesma).
 
-Nota: `<SENHA>` deve ter o mesmo valor em todos os comandos utilizados (ou seja, a senha do usuário `admin` no REMAR, do `root` no Tomcat/MySQL/MongoDB deve ser a mesma).
+# Instalação das dependências
+
+## Atualização do Ubuntu
+```
+sudo apt-get update
+
+sudo apt-get upgrade
+```
+
+## Instalação do Java e Git
+```
+sudo add-apt-repository ppa:webupd8team/java
+
+sudo apt-get update
+
+sudo apt-get -y install git zip oracle-java8-installer oracle-java8-set-default
+```
+## Configuração do JAVA_HOME
+```
+sed -i '$ a export JAVA_HOME=/usr/lib/jvm/java-8-oracle' ~/.bashrc
+```
+## Instalação do Grails
+```
+curl -s get.sdkman.io | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install grails 2.4.5
+```
+## Instalação do Docker
+
+Tutorial de instalação do Docker: https://www.digitalocean.com/community/tutorials/como-instalar-e-usar-o-docker-no-ubuntu-16-04-pt
+```
+sudo apt-get update && sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+
+sudo apt-add-repository 'deb https://apt.dockerproject.org/repo ubuntu-xenial main' && sudo apt-get update
+
+sudo apt-get install -y docker-engine
+
+sudo systemctl status docker
+```
+Para verificar se a instalação está ok:
+```
+docker --version
+```
+## Instalação do Docker Compose
+
+Os passos aqui apresentados são baseados nos passos presentes no tutorial disponível em https://docs.docker.com/compose/install/
+```
+sudo -i
+
+<root> curl -L https://github.com/docker/compose/releases/download/1.12.0/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+
+<root> exit
+
+sudo chmod +x /usr/local/bin/docker-compose
+```
+Para verificar se a instalação está ok:
+```
+docker-compose --version
+```
+=======================================
+Instalação do Docker Convoy
+
+https://github.com/rancher/convoy
+=======================================
+
+wget https://github.com/rancher/convoy/releases/download/v0.5.0/convoy.tar.gz
+
+tar xvzf convoy.tar.gz
+
+sudo cp convoy/convoy convoy/convoy-pdata_tools /usr/local/bin/
+
+sudo mkdir -p /etc/docker/plugins/
+
+sudo bash -c 'echo "unix:///var/run/convoy/convoy.sock" > /etc/docker/plugins/convoy.spec'
+
+truncate -s 100G data.vol
+
+truncate -s 1G metadata.vol
+
+(para verificar os já configurados: sudo losetup -a)
+
+sudo losetup /dev/loop5 data.vol
+
+sudo losetup /dev/loop6 metadata.vol
+
+sudo convoy daemon --drivers devicemapper --driver-opts dm.datadev=/dev/loop5 --driver-opts dm.metadatadev=/dev/loop6
+
 
 Adicione a seguinte chave GPG pública do MongoDB e adicione-o a lista de pacotes disponíveis no `apt-get`:
 ```
