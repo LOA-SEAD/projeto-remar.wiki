@@ -17,3 +17,8 @@ Podemos copiar todo seu conteúdo para uma pasta com o nome do novo modelo (como
     cd projeto-remar
     cp -r Template Demo
 
+No diretório **Demo/web-app/remar/** podemos encontrar o arquivo **process.json** que possui a seguinte estrutura:
+
+ ![Estrutura do process.json](https://user-images.githubusercontent.com/2916159/32783996-b9e0f97a-c934-11e7-9b02-18c1c9e7a662.jpg)
+
+Vamos alterar os campos "name", "uri" e as "tasks":
