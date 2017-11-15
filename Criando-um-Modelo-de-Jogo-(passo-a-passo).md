@@ -18,9 +18,36 @@ Podemos copiar todo seu conteúdo para uma pasta com o nome do novo modelo (como
     cp -r Template Demo
 
 No diretório **Demo/web-app/remar/** podemos encontrar o arquivo **process.json** que possui a seguinte estrutura:
-
- ![Estrutura do process.json](https://user-images.githubusercontent.com/2916159/32783996-b9e0f97a-c934-11e7-9b02-18c1c9e7a662.jpg)
-
+```json
+{
+    "name": "TemplateName",
+    "uri": "templatename",
+    "version": 1,
+    "tasks": [
+        {
+            "name": "Task Template 1",
+            "uri": "tasktemplate1",
+            "description": "Description of task template 1.",
+            "type": "text_database",
+            "dependencies": null,
+            "outputs": [
+                {
+                    "name": "tasktemplate.json",
+                    "type": "json",
+                    "path": ""
+                }
+            ]
+        }
+    ],
+    "outputs": [
+        "web"
+    ],
+    "vars": {
+        "width": 1280,
+        "height": 720
+    }
+}
+```
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
 
 Um tipo de tarefa (*task*) que pode ser ilustrada, é por exemplo a criação de um banco de questões para o jogo, tal como o código ilustrado a seguir:
@@ -42,7 +69,7 @@ Um tipo de tarefa (*task*) que pode ser ilustrada, é por exemplo a criação de
     }
 ]
 ```
-Estas tarefas tem, então, a responsabilidade de implementar as atividades de customização que são previstas no respectivo jogo. Elas devem uma **interface web** (associada ao controlador), de forma que as informações de cada customização sejam informadas. Além isso precisam **criar os outputs** customizados e **enviá-los à plataforma REMAR**, para que ele produza e publique uma nova.
+Estas tarefas têm, então, a responsabilidade de implementar as atividades de customização que são previstas no respectivo jogo. Elas devem uma **interface web** (associada ao controlador), de forma que as informações de cada customização sejam informadas. Além isso precisam **criar os outputs** customizados e **enviá-los à plataforma REMAR**, para que ele produza e publique uma nova.
 
 O próximo passo é editar o arquivo **env.properties**. Este é um arquivo que contém as principais variáveis de ambiente utilizadas, para a definição, por exemplo, dos acessos ao banco de dados da plataforma em questão.
 
@@ -59,3 +86,9 @@ dataSource.username=root
 ```
 
 Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo com a porta em uso e outros dados atrelados à este aspecto de armazenamento de dados por parte da aplicação.
+
+Feito isso, é hora de gerar o controlador (**controller**) e as visões (**views**) para administrar o jogo, de acordo com a classe de domínio (**domain class**) em questão. Essa classe de domínio deve ser criada dentro da pasta `grails-app/domain`.
+
+Assim, para que os arquivos sejam gerados com base nesta classe de domínio, basta procedermos com o seguinte comando:
+
+    grails generate-all *domain class*
