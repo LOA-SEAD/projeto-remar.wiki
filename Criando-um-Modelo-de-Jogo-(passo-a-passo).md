@@ -33,66 +33,116 @@ Abra os seguintes arquivos e realize as seguintes configurações:
 ### application.properties
 
 No arquivo **application.properties**, substitua o nome da aplicação. Ou seja, substitua
-
-	app.name=Template
-
+```properties
+app.name = Template
+```
 por
-
-	app.name=Demo
-
+```properties
+app.name = Demo
+```
 
 ### Config.groovy
 
 No arquivo **grails-app/conf/Config.groovy**, substitua o contexto da aplicação. Ou seja, substitua
-	
-	grails.app.context = "/TemplateName"
 
+```properties	
+grails.app.context = "/TemplateName"
+```
 por
-
-	grails.app.context = "/demo" (há duas ocorrências no arquivo) 
+```properties
+grails.app.context = "/demo" (há duas ocorrências no arquivo) 
+```
 
 ### DataSource.groovy
    
 No arquivo **grails-app/conf/DataSource.groovy**, substitua a *url* do acesso ao banco de dados. Ou seja, substitua
 
-	url = "jdbc:mysql://localhost/TemplateName"
-
+```properties
+url = "jdbc:mysql://localhost/TemplateName"
+```
 por
-
-	url = "jdbc:mysql://localhost/demo" (há 3 ocorrências no arquivo)
+```properties
+url = "jdbc:mysql://localhost/demo" (há 3 ocorrências no arquivo)
+```
 
 ### main.gsp
 
 No arquivo **grails-app/views/layouts/main.gsp**, substitua a *uri* da aplicação. Ou seja, substitua
-
-	<link type="text/css" rel="stylesheet" href="/TemplateName/css/materialize.css" media="screen,projection"/>
-	<script type="text/javascript" src="/TemplateName/js/materialize.min.js"></script>
-
+```html
+<link type="text/css" rel="stylesheet" href="/TemplateName/css/materialize.css" media="screen,projection"/>
+<script type="text/javascript" src="/TemplateName/js/materialize.min.js"></script>
+```
 por
 
-	<link type="text/css" rel="stylesheet" href="/demo/css/materialize.css" media="screen,projection"/>
-	<script type="text/javascript" src="/demo/js/materialize.min.js"></script>
+```html
+<link type="text/css" rel="stylesheet" href="/demo/css/materialize.css" media="screen,projection"/>
+<script type="text/javascript" src="/demo/js/materialize.min.js"></script>
+```
+### env.properties
+
+Por fim, é necessário editar o arquivo **grails-app/conf/env.properties**. Este é um arquivo que contém as principais variáveis de ambiente utilizadas, para a definição, por exemplo, dos acessos ao banco de dados da plataforma em questão.
+
+```properties
+dataSource_remar.username=root
+dataSource.dbHost=mongodb
+dataSource.password=root
+dataSource_remar.password=root
+dataSource.url=jdbc\:mysql\://mysql/demo
+dataSource_remar.url=jdbc\:mysql\://mysql/remar
+dataSource.username=root
+```
+
+Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo com a porta em uso e outros dados atrelados à este aspecto de armazenamento de dados por parte da aplicação.
+
 
 # Definição dos pontos de customização
 
-No diretório **Demo/web-app/remar/** podemos encontrar o arquivo **process.json** que possui a seguinte estrutura:
-```json
+Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação web *demo* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**). O link para download do código-fonte base (HTML, Javascript etc), é o seguinte: [código-fonte](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing).
+
+Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
+
+As tarefas são implementados como controladores Grails e possuem a responsabilidade pela implementação das atividades de customização previstas em um jogo. Ou seja, é
+responsabilidade das tarefas:
+* disponibilizar uma interface web (visões associadas ao controlador) para que as informações associadas a cada customização prevista sejam informadas;
+
+* criar os outputs customizados; e
+
+* enviar os outputs à plataforma REMAR para que este produza e publique uma nova
+instância customizada do jogo.
+
+Dessa forma, definiremos, no diretório **Demo/web-app/remar/**, o arquivo **process.json** que possui a seguinte estrutura:
+```
 {
-    "name": "TemplateName",
-    "uri": "templatename",
+    "name": "Demo",
+    "uri": "demo",
     "version": 1,
     "tasks": [
         {
-            "name": "Task Template 1",
-            "uri": "tasktemplate1",
-            "description": "Description of task template 1.",
+            "name": "Banco de Frases",
+            "uri": "phrase",
+            "description": "Criar/editar/selecionar frases para o demo.",
             "type": "text_database",
             "dependencies": null,
             "outputs": [
                 {
-                    "name": "tasktemplate.json",
+                    "name": "frases.json",
                     "type": "json",
-                    "path": ""
+                    "path": "json"
+                }
+            ]
+        },
+        {
+            "name": "Imagem de Fundo",
+            "uri": "theme",
+            "description": "Criar/editar/selecionar imagem (background) para o demo.",
+            "type": "image",
+            "dependencies": null,
+            "optional": true,
+            "outputs": [
+                {
+                    "name": "bg.png",
+                    "type": "image",
+                    "path": "img"
                 }
             ]
         }
@@ -106,84 +156,10 @@ No diretório **Demo/web-app/remar/** podemos encontrar o arquivo **process.json
     }
 }
 ```
-Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
+Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por 2 tarefas (sendo 1 opcional). Cada tarefa (controlador discutido na próxima seção) é responsável pela implementação das
+atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**).
 
-Um tipo de tarefa (*task*) que pode ser ilustrada, é por exemplo a criação de um banco de questões para o jogo, tal como o código ilustrado a seguir:
-```json
-"tasks": [
-    {
-        "name": "Banco de Questões",
-        "uri": "question",
-        "description": "Criar/editar/selecionar um banco de questões para o jogo.",
-        "type": "text_database",
-        "dependencies": null,
-        "outputs": [
-            {
-                "name": "palavras.json",
-                "type": "json",
-                "path": "json"
-            }
-        ]
-    }
-]
-```
-Estas tarefas têm, então, a responsabilidade de implementar as atividades de customização que são previstas no respectivo jogo. Elas devem uma **interface web** (associada ao controlador), de forma que as informações de cada customização sejam informadas. Além isso precisam **criar os outputs** customizados e **enviá-los à plataforma REMAR**, para que ele produza e publique uma nova.
-
-Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de forma adaptada de um jogo, no gerenciamento de **frases** e **imagens de fundo**, em um exemplo simples. O link para download do código-fonte base, que seria equivalente ao código equivalente HTML, Javascript e demais dependências do jogo, é o seguinte: [código-fonte](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing)
-
-Assim, teremos duas *tasks* a serem desenvolvidas, que são o **Banco de Frases** e o **Banco de Imagens**.
-
-Primeiramente, definindo o Banco de Frases, de acordo com os exemplos abordados anteriormente:
-
-```json
-{
-	"name": "Banco de Frases",
-	"uri": "phrase",
-	"description": "Criar/editar/selecionar frases para o exemplo.",
-	"type": "text_database",
-	"dependencies": null,
-	"outputs": [
-		{
-			"name": "frases.json",
-			"type": "json",
-			"path": "json"
-		}
-	]
-}
-```
-
-Feito isso, podemos definir também a *task* do Banco de Imagens:
-```json
-{
-	"name": "Banco de Imagens",
-	"uri": "image",
-	"description": "Criar/editar/selecionar imagens para o exemplo",
-	"type": "image",
-	"dependencies": null,
-	"outputs": [
-		{
-			"name": "backgrounds.png",
-			"type": "image",
-			"path": "imgs"
-		}
-	]
-}
-```
-O próximo passo é editar o arquivo **env.properties**. Este é um arquivo que contém as principais variáveis de ambiente utilizadas, para a definição, por exemplo, dos acessos ao banco de dados da plataforma em questão.
-
-```properties
-#auto generated from REMAR's env.properties
-#Mon Jul 24 15:46:37 BRT 2017
-dataSource_remar.username=root
-dataSource.dbHost=localhost
-dataSource.password=root
-dataSource_remar.password=root
-dataSource.url=jdbc\:mysql\://localhost\:3306/TemplateName
-dataSource_remar.url=jdbc\:mysql\://localhost\:3306/remar
-dataSource.username=root
-```
-
-Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo com a porta em uso e outros dados atrelados à este aspecto de armazenamento de dados por parte da aplicação.
+# Desenvolvimento da aplicação web
 
 Feito isso, é hora de gerar o controlador (*controller*) e as visões (*views*) para administrar o jogo, de acordo com a classe de domínio (*domain class*) em questão. Essa classe de domínio deve ser criada dentro da pasta `grails-app/domain`.
 
