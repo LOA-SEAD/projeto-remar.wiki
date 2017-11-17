@@ -214,7 +214,7 @@ class Theme {
 
 ## Visões
 
-# Compilação e Deploy do Modelo
+#### Compilação e Deploy do Modelo
 
 Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
 
