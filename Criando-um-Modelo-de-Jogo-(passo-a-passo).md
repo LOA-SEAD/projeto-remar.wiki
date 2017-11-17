@@ -167,6 +167,13 @@ Levando em consideração o padrão arquitetural MVC, as classes de domínio faz
 
 A definição das classes de domínio é o primeiro passo do processo de desenvolvimento de um modelo de jogo na plataforma REMAR. Ela é feita a partir da reflexão de quais dados precisam ser persistidos para fazer a customização de um jogo.
 
+Alguns exemplos de classes domínio: 
++ Classe Questão (para um jogo de perguntas)
++ Classe Peça (para um jogo de memória)
++ Classe Palavra (para um jogo que ensina ortografia)
+
+Abaixo está a demonstração do uso de duas classes domínio (Phrase e Theme):
+
 ### Phrase.groovy
 
 A classe de domínio **Phrase** representa o **conjunto de frases** a serem apresentadas na aplicação *demo web* customizada.
