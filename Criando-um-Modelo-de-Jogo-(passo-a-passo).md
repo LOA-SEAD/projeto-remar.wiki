@@ -67,13 +67,13 @@ url = "jdbc:mysql://localhost/demo" (há 3 ocorrências no arquivo)
 
 No arquivo **grails-app/views/layouts/main.gsp**, substitua a *uri* da aplicação. Ou seja, substitua
 ```html
-<link type="text/css" rel="stylesheet" href="/TemplateName/css/materialize.css" media="screen,projection"/>
+<link type="text/css" rel="stylesheet" href="/TemplateName/css/materialize.min.css" media="screen,projection"/>
 <script type="text/javascript" src="/TemplateName/js/materialize.min.js"></script>
 ```
 por
 
 ```html
-<link type="text/css" rel="stylesheet" href="/demo/css/materialize.css" media="screen,projection"/>
+<link type="text/css" rel="stylesheet" href="/demo/css/materialize.min.css" media="screen,projection"/>
 <script type="text/javascript" src="/demo/js/materialize.min.js"></script>
 ```
 ### env.properties
