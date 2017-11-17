@@ -1,4 +1,10 @@
+Este documento descreve os passos necessários para criar um novo modelo de jogo a ser integrado à plataforma **REMAR**.
+
+# Template -- base para novos modelos de jogos
+
 O Projeto REMAR contém um projeto **Template** no repositório que pode ser utilizado como base para novos modelos de jogos. Esse passo a passo aconselha que novos modelos de jogos utilizem o projeto **Template** como base.
+
+## Clone do repositório:
 
 Para isso, o primeiro passo é clonar o repositório do Projeto REMAR colocando o seguinte comando no terminal:
 
@@ -8,6 +14,8 @@ Caso você não tenha o GIT instalado em sua máquina, basta instalá-lo utlizan
 
     sudo apt-get install git
 
+## Cópia:
+
 Após a clonagem do repositório, é possível encontrar o projeto **Template** na pasta raiz:
 
  ![Localização do projeto Template](https://user-images.githubusercontent.com/2916159/32781201-505a5946-c92b-11e7-958c-80fc830acb40.png)
@@ -16,6 +24,56 @@ Podemos copiar todo seu conteúdo para uma pasta com o nome do novo modelo (como
 
     cd projeto-remar
     cp -r Template Demo
+    rm Demo/Manual.pdf Demo/README.md
+
+## Configuração:
+
+Abra os seguintes arquivos e realize as seguintes configurações:
+
+### application.properties
+
+No arquivo **application.properties**, substitua o nome da aplicação. Ou seja, substitua
+
+	app.name=Template
+
+por
+
+	app.name=Demo
+
+
+### Config.groovy
+
+No arquivo **grails-app/conf/Config.groovy**, substitua o contexto da aplicação. Ou seja, substitua
+	
+	grails.app.context = "/TemplateName"
+
+por
+
+	grails.app.context = "/demo" (há duas ocorrências no arquivo) 
+
+### DataSource.groovy
+   
+No arquivo **grails-app/conf/DataSource.groovy**, substitua a *url* do acesso ao banco de dados. Ou seja, substitua
+
+	url = "jdbc:mysql://localhost/TemplateName"
+
+por
+
+	url = "jdbc:mysql://localhost/demo" (há 3 ocorrências no arquivo)
+
+### main.gsp
+
+No arquivo **grails-app/views/layouts/main.gsp**, substitua a *uri* da aplicação. Ou seja, substitua
+
+	<link type="text/css" rel="stylesheet" href="/TemplateName/css/materialize.css" media="screen,projection"/>
+	<script type="text/javascript" src="/TemplateName/js/materialize.min.js"></script>
+
+por
+
+	<link type="text/css" rel="stylesheet" href="/demo/css/materialize.css" media="screen,projection"/>
+	<script type="text/javascript" src="/demo/js/materialize.min.js"></script>
+
+# Definição dos pontos de customização
 
 No diretório **Demo/web-app/remar/** podemos encontrar o arquivo **process.json** que possui a seguinte estrutura:
 ```json
