@@ -1,6 +1,6 @@
 Este documento descreve os passos necessários para criar um novo modelo de jogo a ser integrado à plataforma **REMAR**.
 
-O Projeto REMAR contém um projeto **Template** no repositório que pode ser utilizado como base para novos modelos de jogos. Esse passo a passo aconselha que novos modelos de jogos utilizem o projeto **Template** como base.
+O repositório da plataforma REMAR contém um projeto **Template** que pode ser utilizado como base para novos modelos de jogos. Advoga-se que os desenvolvedores de novos modelos de jogos utilizem o projeto **Template** como base.
 
 ## Clone do repositório:
 
@@ -92,24 +92,24 @@ dataSource.username=root
 
 Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo com a porta em uso e outros dados atrelados à este aspecto de armazenamento de dados por parte da aplicação.
 
-
 # Definição dos pontos de customização
 
-Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo* web em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**). O link para download do código-fonte base (HTML, Javascript etc), é o seguinte: [código-fonte](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing). O código-fonte base necessita ser copiado para a pasta **Demo/web-app/remar/source**.
+Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo web* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**). O link para download do código-fonte base (HTML, Javascript etc), é o seguinte: [código-fonte](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing). 
+
+**Observação:** o código-fonte base necessita ser copiado para a pasta **web-app/remar/source**.
 
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
 
-As tarefas são implementados como controladores Grails e possuem a responsabilidade pela implementação das atividades de customização previstas em um jogo. Ou seja, é responsabilidade das tarefas:
+As tarefas são implementados como controladores Grails (arquitetura MVC) e possuem a responsabilidade pela implementação das atividades de customização previstas em um jogo. Ou seja, é responsabilidade das tarefas:
 
-* disponibilizar uma interface web (visões associadas ao controlador) para que as informações associadas a cada customização prevista sejam informadas;
+* disponibilizar uma interface *web* (visões associadas ao controlador) para que as informações associadas a cada customização prevista sejam informadas;
 
 * criar os outputs customizados; e
 
-* enviar os outputs à plataforma REMAR para que este produza e publique uma nova
-instância customizada do jogo.
+* enviar os outputs à plataforma REMAR para que este produza e publique uma nova instância customizada do jogo.
 
-Dessa forma, definiremos, no diretório **Demo/web-app/remar/**, o arquivo **process.json** que possui a seguinte estrutura:
-```
+Dessa forma, é necessário definir, no diretório **Demo/web-app/remar/**, o arquivo **process.json** que possui a seguinte estrutura:
+```json
 {
     "name": "Demo",
     "uri": "demo",
@@ -157,10 +157,81 @@ Dessa forma, definiremos, no diretório **Demo/web-app/remar/**, o arquivo **pro
 Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por 2 tarefas (sendo 1 opcional). Cada tarefa (controlador discutido na próxima seção) é responsável pela implementação das
 atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**).
 
-# Desenvolvimento da aplicação web
+# Desenvolvimento da aplicação *web* (Arquitetura MVC)
 
-Feito isso, é hora de gerar o controlador (*controller*) e as visões (*views*) para administrar o jogo, de acordo com a classe de domínio (*domain class*) em questão. Essa classe de domínio deve ser criada dentro da pasta `grails-app/domain`.
+A plataforma REMAR foi desenvolvida utilizando o framework de desenvolvimento [Grails](https://grails.org/). Dessa forma, advoga-se a utilização desse framework no desenvolvimento de novos modelos de jogos.
 
-Assim, para que os arquivos sejam gerados com base nesta classe de domínio, basta procedermos com o seguinte comando:
+## Classes de Domínio
 
-    grails generate-all *domain class*
+Levando em consideração o padrão arquitetural MVC, as classes de domínio fazem parte do modelo (o M do MVC) de uma aplicação Grails. As classes de domínio são responsáveis pela representação dos dados gerenciados pela aplicação. Geralmente, cada classe de domínio está relacionada a uma tabela do banco de dados, onde seus atributos são concretizados em colunas da tabela.
+
+A definição das classes de domínio é o primeiro passo do processo de desenvolvimento de um modelo de jogo na plataforma REMAR. Ela é feita a partir da reflexão de quais dados precisam ser persistidos para fazer a customização de um jogo.
+
+### Phrase.groovy
+
+A classe de domínio **Phrase** representa o **conjunto de frases** a serem apresentadas na aplicação *demo web* customizada.
+
+```java
+package br.ufscar.sead.loa.demo.remar
+
+class Phrase {
+
+    String content
+    String author
+    long ownerId
+    String taskId
+
+    static constraints = {
+        content blank: false, maxSize: 150
+        author blank: false
+        ownerId blank: false, nullable: false
+        taskId nullable: true
+    }
+}
+```
+
+### Theme.groovy
+
+A classe de domínio **Phrase** representa a **imagem de fundo** a ser apresentada na aplicação *demo web* customizada.
+
+```java
+package br.ufscar.sead.loa.demo.remar
+
+class Theme {
+
+    long ownerId
+    long taskId
+
+    static constraints = {
+        ownerId blank: false, nullable: false
+        processId nullable: true
+        taskId nullable: true
+    }
+}
+```
+
+## Controladores
+
+## Visões
+
+# Compilação e Deploy do Modelo
+
+Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
+
+Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
+ 
+```
+grails war
+```
+ 
+Esse arquivo war contém uma aplicação *web* responsável pelas atividades relacionadas às customizações do jogo e deve possuir um diretório denominado **web-app/remar** que contém alguns itens essenciais para o modelo de jogo ser aceito na plataforma REMAR:
+
+* o arquivo **process.json**, que foi discutido anteriormente;
+
+* o diretório **source** que contém o código executável do jogo a ser customizado;
+
+* o diretório **images** que contém o arquivo do banner do jogo que será utilizado na plataforma REMAR. O formato do nome desse arquivo é **\<url-do-jogo\>-banner.png**. No caso de nosso exemplo, o nome do arquivo seria **demo-banner.png**. 
+
+Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**.
+
+Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
