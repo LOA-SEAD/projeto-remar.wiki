@@ -1,6 +1,6 @@
 Este documento descreve os passos necessários para criar um novo modelo de jogo a ser integrado à plataforma **REMAR**.
 
-O repositório da plataforma REMAR contém um projeto **Template** que pode ser utilizado como base para novos modelos de jogos. Advoga-se que os desenvolvedores de novos modelos de jogos utilizem o projeto **Template** como base.
+O repositório da plataforma REMAR contém um projeto **Template** que pode ser utilizado como base para novos modelos de jogos. Advoga-se que os desenvolvedores de novos modelos de jogos utilizem esse projeto como base.
 
 ## Clone do repositório:
 
@@ -96,7 +96,7 @@ Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo co
 
 Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo web* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**).
 
-**Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing), necessita ser copiado para a pasta **web-app/remar/source**.
+**Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing), necessita ser copiado para a pasta **web-app/remar/source** (Ver discussão em [[Compilação e Deploy do Modelo|compilacao-e-deploy-do-modelo]]).
 
 
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
@@ -109,7 +109,7 @@ As tarefas são implementados como controladores Grails (arquitetura MVC) e poss
 
 * enviar os outputs à plataforma REMAR para que este produza e publique uma nova instância customizada do jogo.
 
-Dessa forma, é necessário definir, no diretório **Demo/web-app/remar/**, o arquivo **process.json** que possui a seguinte estrutura:
+Dessa forma, é necessário definir, no diretório **web-app/remar/**, o arquivo **process.json** que possui a seguinte estrutura:
 ```json
 {
     "name": "Demo",
@@ -155,8 +155,7 @@ Dessa forma, é necessário definir, no diretório **Demo/web-app/remar/**, o ar
     }
 }
 ```
-Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por 2 tarefas (sendo 1 opcional). Cada tarefa (controlador discutido na próxima seção) é responsável pela implementação das
-atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**).
+Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos na Seção [[Controladores|controladores]]).
 
 # Desenvolvimento da aplicação *web* (Arquitetura MVC)
 
