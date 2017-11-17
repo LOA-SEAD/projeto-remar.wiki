@@ -96,7 +96,7 @@ Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo co
 
 Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo web* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**).
 
-**Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing), necessita ser copiado para a pasta **web-app/remar/source**.
+**Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing), necessita ser copiado para a pasta **web-app/remar/source** (Ver discussão na Seção [Compilação e Deploy do Modelo](#compilação-e-deploy-do-modelo)).
 
 
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
@@ -155,7 +155,7 @@ Dessa forma, é necessário definir, no diretório **web-app/remar/**, o arquivo
     }
 }
 ```
-Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos na Seção (Controladores)[#controladores]).
+Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos na Seção [Controladores](#controladores)).
 
 # Desenvolvimento da aplicação *web* (Arquitetura MVC)
 
@@ -192,7 +192,7 @@ class Phrase {
 
 ### Theme.groovy
 
-A classe de domínio **Phrase** representa a **imagem de fundo** a ser apresentada na aplicação *demo web* customizada.
+A classe de domínio **Theme** representa a **imagem de fundo** a ser apresentada na aplicação *demo web* customizada.
 
 ```java
 package br.ufscar.sead.loa.demo.remar
@@ -214,7 +214,7 @@ class Theme {
 
 ## Visões
 
-#### Compilação e Deploy do Modelo
+# Compilação e Deploy do Modelo
 
 Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
 
