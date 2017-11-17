@@ -1,7 +1,5 @@
 Este documento descreve os passos necessários para criar um novo modelo de jogo a ser integrado à plataforma **REMAR**.
 
-# Template -- base para novos modelos de jogos
-
 O Projeto REMAR contém um projeto **Template** no repositório que pode ser utilizado como base para novos modelos de jogos. Esse passo a passo aconselha que novos modelos de jogos utilizem o projeto **Template** como base.
 
 ## Clone do repositório:
