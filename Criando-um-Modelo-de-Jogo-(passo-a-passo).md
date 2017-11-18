@@ -645,7 +645,7 @@ class Theme {
 
 ### 3.2.2. Controlador: ThemeController
 
-Analogamente a classe de domínio **Phrase**, utilizaremos abordagem *scaffolding* na criação do controlador e as visões associados a classe de domínio **Theme*. 
+De maneira análoga à classe de domínio **Phrase**, utilizaremos abordagem *scaffolding* na criação do controlador e as visões associados a classe de domínio **Theme**. 
 
 Para criar o controlador **ThemeController** e as visões associadas, execute o seguinte comando:
  
@@ -653,11 +653,18 @@ Para criar o controlador **ThemeController** e as visões associadas, execute o 
 grails generate-all br.ufscar.sead.loa.demo.remar.Theme
 ```
 
-**Observação:** O controlador **ThemeController** produzido pelo *scaffolding* foi alterado minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
+**Observação:** O controlador **ThemeController** produzido pelo *scaffolding* foi alterado de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). Em especial, decidiu-se que as operações de edição (ações **edit()** e **update()**), remoção (ação **delete()**) e apresentação (ação **show()**) não são necessárias e portanto as respectivas ações não serão implementadas.
+
+* A ação **index()** é responsável por retornar a lista de instâncias. Essa lista é repassada para visão **index.gsp** que a apresenta em uma página HTML;
+
+* A ação **create()** é responsável por criar uma instância que é repassada (retornada) para a visão **create.gsp** (uma página que contém um formulário HTML);
+
+* Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação;
+
+* Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a atividade de customização da *imagem de fundo**.
 
 ```Java
 package br.ufscar.sead.loa.demo.remar
-
 
 import grails.plugin.springsecurity.annotation.Secured
 import static org.springframework.http.HttpStatus.*
@@ -684,10 +691,6 @@ class ThemeController {
         def list = Theme.findAllByOwnerId(session.user.id)
 
         render view: "index", model: [themeInstanceList: list, themeInstanceCount: list.size()]
-    }
-
-    def show(Theme themeInstance) {
-        respond themeInstance
     }
 
     def create() {
@@ -728,52 +731,6 @@ class ThemeController {
         redirect action: "index"
     }
 
-    def edit(Theme themeInstance) {
-        respond themeInstance
-    }
-
-    @Transactional
-    def update(Theme themeInstance) {
-        if (themeInstance == null) {
-            notFound()
-            return
-        }
-
-        if (themeInstance.hasErrors()) {
-            respond themeInstance.errors, view:'edit'
-            return
-        }
-
-        themeInstance.save flush:true
-
-        request.withFormat {
-            form multipartForm {
-                flash.message = message(code: 'default.updated.message', args: [message(code: 'Theme.label', default: 'Theme'), themeInstance.id])
-                redirect themeInstance
-            }
-            '*'{ respond themeInstance, [status: OK] }
-        }
-    }
-
-    @Transactional
-    def delete(Theme themeInstance) {
-
-        if (themeInstance == null) {
-            notFound()
-            return
-        }
-
-        themeInstance.delete flush:true
-
-        request.withFormat {
-            form multipartForm {
-                flash.message = message(code: 'default.deleted.message', args: [message(code: 'Theme.label', default: 'Theme'), themeInstance.id])
-                redirect action:"index", method:"GET"
-            }
-            '*'{ render status: NO_CONTENT }
-        }
-    }
-
     def finish() {
         def theme = Theme.findById(params.id);
         def folder = servletContext.getRealPath("/data/${theme.ownerId}/themes/${theme.id}")
@@ -802,7 +759,9 @@ class ThemeController {
 
 ### 3.2.3. Visões
 
-De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc).
+De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
+
+**Observação**: Desde que decidiu-se que as ações **edit()**, e **show()** do **ThemeController** não serão implementadas, as seguintes visões não são mais necessárias: **_form.gsp** e **edit.gsp** e **show.gsp**.
 
 #### theme/index.gsp
 
@@ -905,12 +864,6 @@ De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas mi
 </html>
 
 ```
-
-#### theme/_form.gsp (foi removido)
-
-#### thme/edit.gsp (foi removido)
-
-#### theme/show.gsp (foi removido)
 
 # 4. Compilação e Deploy do Modelo
 
