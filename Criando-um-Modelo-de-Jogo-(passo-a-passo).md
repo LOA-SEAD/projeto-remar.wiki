@@ -96,11 +96,11 @@ Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo co
 
 # 2. Definição dos pontos de customização
 
-Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo web* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**).
+Assim, podemos agora começar a modelar o nosso exemplo, que se baseará em uma aplicação *demo web* em que há 2 pontos de customização: **conjunto de frases** e a **imagem de fundo**.
 
 ![Customização 1](https://github.com/delanobeder/imagens-wiki/blob/master/demo1.png)
-![Customização 2](https://github.com/delanobeder/imagens-wiki/blob/master/demo2.png)
 
+![Customização 2](https://github.com/delanobeder/imagens-wiki/blob/master/demo2.png)
 
 **Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/open?id=1fknOpvRzIkFyWlXJfvjw296QS1r3kNhW), necessita ser copiado para a pasta **web-app/remar/source** (Ver discussão na Seção [Compilação e Deploy do Modelo](#compilação-e-deploy-do-modelo)).
 
@@ -879,7 +879,7 @@ Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
 ```
 grails war
 ```
- 
+
 Esse arquivo war contém uma aplicação *web* responsável pelas atividades relacionadas às customizações do jogo e deve possuir um diretório denominado **web-app/remar** que contém alguns itens essenciais para o modelo de jogo ser aceito na plataforma REMAR:
 
 * o arquivo **process.json**, que foi discutido anteriormente;
@@ -888,6 +888,13 @@ Esse arquivo war contém uma aplicação *web* responsável pelas atividades rel
 
 * o diretório **images** que contém o arquivo do banner do jogo que será utilizado na plataforma REMAR. O formato do nome desse arquivo é **\<url-do-jogo\>-banner.png**. No caso de nosso exemplo, o nome do arquivo seria **demo-banner.png**. 
 
-Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**.
+![Demo Banner](https://github.com/delanobeder/imagens-wiki/blob/master/demo-banner.png)
 
-Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
+Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. 
+
+![Upload WAR](https://github.com/delanobeder/imagens-wiki/blob/master/upload.png)
+
+Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**. Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
+
+![Customização](https://github.com/delanobeder/imagens-wiki/blob/master/demo-remar.png)
+
