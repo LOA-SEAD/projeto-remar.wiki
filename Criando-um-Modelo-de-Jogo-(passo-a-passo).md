@@ -667,7 +667,7 @@ Em especial, decidiu-se que as operações de edição (ações **edit()** e **u
 
 * Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação. É importante mencionar que a ação **save()** recebe um arquivo *uploaded* e salva esse arquivo em um diretório. 
 
-* Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a atividade de customização da *imagem de fundo**.
+* Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a atividade de customização da **imagem de fundo**.
 
 ```Java
 package br.ufscar.sead.loa.demo.remar
@@ -916,7 +916,7 @@ A figura abaixo ilustra as tarefas previstas na customização do modelo de jogo
 
 <br>
 
-A figura abaixo ilustra a customização do *conjunto de frases* a serem apresentadas.
+A figura abaixo ilustra a customização do **conjunto de frases** a serem apresentadas.
 
 <br>
 
@@ -924,7 +924,7 @@ A figura abaixo ilustra a customização do *conjunto de frases* a serem apresen
 
 <br>
 
-A figura abaixo ilustra a customização da *imagem de fundo* a ser utilizada.
+A figura abaixo ilustra a customização da **imagem de fundo** a ser utilizada.
 
 <br>
 
@@ -932,7 +932,7 @@ A figura abaixo ilustra a customização da *imagem de fundo* a ser utilizada.
 
 <br>
 
-E por fim, a figura abaixo apresenta a aplicação *web demo* resultado da customização (*conjunto de frases* e *imagem de fundo*).
+E por fim, a figura abaixo apresenta a aplicação *web demo* resultado da customização (**conjunto de frases** e **imagem de fundo**).
 
 <br>
 
