@@ -211,6 +211,7 @@ Para criar o controlador **PhraseController** e as visões associadas, execute o
 ```
 grails generate-all br.ufscar.sead.loa.demo.remar.Phrase
 ```
+
 **Observação:** O controlador **PhraseController** produzido pelo *scaffolding* foi alterado minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc). O controlador **PhraseController** contém as seguintes ações:
 
 * A ação **index()** é responsável por retornar a lista de instâncias. Essa lista é repassada para visão **index.gsp** que a apresenta em uma página HTML;
@@ -639,23 +640,279 @@ class Theme {
         ownerId blank: false, nullable: false
     }
 }
+
 ```
 
 ### 3.2.2. Controlador: ThemeController
 
+Analogamente a classe de domínio **Phrase**, utilizaremos abordagem *scaffolding* na criação do controlador e as visões associados a classe de domínio **Theme*. 
+
+Para criar o controlador **ThemeController** e as visões associadas, execute o seguinte comando:
+ 
+```
+grails generate-all br.ufscar.sead.loa.demo.remar.Theme
+```
+
+**Observação:** O controlador **ThemeController** produzido pelo *scaffolding* foi alterado minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
+
+```Java
+package br.ufscar.sead.loa.demo.remar
+
+
+import grails.plugin.springsecurity.annotation.Secured
+import static org.springframework.http.HttpStatus.*
+import grails.transaction.Transactional
+
+import br.ufscar.sead.loa.remar.api.MongoHelper
+import grails.util.Environment
+
+@Secured(["isAuthenticated()"])
+@Transactional(readOnly = true)
+class ThemeController {
+
+    static allowedMethods = [save: "POST", update: "PUT", delete: "DELETE"]
+
+    def springSecurityService
+
+    def index(Integer max) {
+
+        if (params.t) {
+            session.taskId = params.t
+        }
+        session.user = springSecurityService.currentUser
+
+        def list = Theme.findAllByOwnerId(session.user.id)
+
+        render view: "index", model: [themeInstanceList: list, themeInstanceCount: list.size()]
+    }
+
+    def show(Theme themeInstance) {
+        respond themeInstance
+    }
+
+    def create() {
+        respond new Theme(params)
+    }
+
+    @Transactional
+    def save(Theme themeInstance) {
+        if (themeInstance == null) {
+            notFound()
+            return
+        }
+
+        def userId = session.user.getId()
+
+        def theme = new Theme()
+
+        theme.ownerId = userId
+
+        theme.save flush: true
+
+        if (theme.hasErrors()) {
+            respond theme.errors, view:'create'
+            return
+        }
+
+        def dataPath = servletContext.getRealPath("/data")
+        def userPath = new File(dataPath, "/" + userId + "/themes/" + theme.getId())
+        userPath.mkdirs()
+
+        def backgroundUploaded = request.getFile('background')
+
+        if(!backgroundUploaded.isEmpty()) {
+            def originalBackgroundUploaded = new File("$userPath/bg.png")
+            backgroundUploaded.transferTo(originalBackgroundUploaded)
+        }
+
+        redirect action: "index"
+    }
+
+    def edit(Theme themeInstance) {
+        respond themeInstance
+    }
+
+    @Transactional
+    def update(Theme themeInstance) {
+        if (themeInstance == null) {
+            notFound()
+            return
+        }
+
+        if (themeInstance.hasErrors()) {
+            respond themeInstance.errors, view:'edit'
+            return
+        }
+
+        themeInstance.save flush:true
+
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.updated.message', args: [message(code: 'Theme.label', default: 'Theme'), themeInstance.id])
+                redirect themeInstance
+            }
+            '*'{ respond themeInstance, [status: OK] }
+        }
+    }
+
+    @Transactional
+    def delete(Theme themeInstance) {
+
+        if (themeInstance == null) {
+            notFound()
+            return
+        }
+
+        themeInstance.delete flush:true
+
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.deleted.message', args: [message(code: 'Theme.label', default: 'Theme'), themeInstance.id])
+                redirect action:"index", method:"GET"
+            }
+            '*'{ render status: NO_CONTENT }
+        }
+    }
+
+    def finish() {
+        def theme = Theme.findById(params.id);
+        def folder = servletContext.getRealPath("/data/${theme.ownerId}/themes/${theme.id}")
+        def id = MongoHelper.putFile(folder + '/bg.png')
+
+        def port = request.serverPort
+        if (Environment.current == Environment.DEVELOPMENT) {
+            port = 8080
+        }
+
+        redirect uri: "http://${request.serverName}:${port}/process/task/complete/${session.taskId}" +
+                "?files=${id}"
+    }
+
+    protected void notFound() {
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.not.found.message', args: [message(code: 'theme.label', default: 'Theme'), params.id])
+                redirect action: "index", method: "GET"
+            }
+            '*'{ render status: NOT_FOUND }
+        }
+    }
+}
+```
+
 ### 3.2.3. Visões
+
+De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc).
 
 #### theme/index.gsp
 
-#### theme/_form.gsp (foi removido)
+```html
+<%@ page import="br.ufscar.sead.loa.demo.remar.Theme" %>
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="layout" content="main">
+		<g:set var="entityName" value="${message(code: 'theme.label', default: 'Theme')}" />
+		<title><g:message code="default.list.label" args="[entityName]" /></title>
+	</head>
+	<body>
+		<div class="nav" role="navigation">
+			<ul>
+				<li><g:link class="create" action="create"><g:message code="default.new.label" args="[entityName]" /></g:link></li>
+			</ul>
+		</div>
+		<div id="list-theme" class="content scaffold-list" role="main">
+			<h1><g:message code="default.list.label" args="[entityName]" /></h1>
+			<g:if test="${flash.message}">
+				<div class="message" role="status">${flash.message}</div>
+			</g:if>
+			<table>
+			<thead>
+					<tr>
+						<td>ID</td>
+						<td>Imagem</td>
+						<td>Selecionar</td>
+					</tr>
+				</thead>
+				<tbody>
+				<g:each in="${themeInstanceList}" status="i" var="themeInstance">
+					<tr data-id="${themeInstance.id}" class="${(i % 2) == 0 ? 'even' : 'odd'}">
+
+						<td>${themeInstance.id}</td>
+						<td><img src="/demo/data/${fieldValue(bean: themeInstance, field: "ownerId")}/themes/${fieldValue(bean: themeInstance, field: "id")}/bg.png" alt="" height="60px" width="60px"></td>
+					
+						<td>
+							<a class="waves-effect waves-light btn btn-select">X</a>
+						</td>
+					
+					</tr>
+				</g:each>
+				</tbody>
+			</table>
+			<div class="pagination">
+				<g:paginate total="${themeInstanceCount ?: 0}" />
+			</div>
+		</div>
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+	<script>
+		$(".btn-select").click(function(){
+		    var id = $(this).closest("tr").attr("data-id");
+			window.top.location.href = "/demo/theme/finish/" + id;
+		})
+	</script>
+
+	</body>
+</html>
+```
 
 #### theme/create.gsp
 
-#### thme/edit.gsp
+```html
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="layout" content="main">
+		<g:set var="entityName" value="${message(code: 'theme.label', default: 'Theme')}" />
+		<title><g:message code="default.create.label" args="[entityName]" /></title>
+	</head>
+	<body>
+		<div class="nav" role="navigation">
+			<ul>
+				<li><g:link class="list" action="index"><g:message code="default.list.label" args="[entityName]" /></g:link></li>
+			</ul>
+		</div>
+		<div id="create-theme" class="content scaffold-create" role="main">
+			<h1><g:message code="default.create.label" args="[entityName]" /></h1>
+			<g:if test="${flash.message}">
+			<div class="message" role="status">${flash.message}</div>
+			</g:if>
+			<g:hasErrors bean="${themeInstance}">
+			<ul class="errors" role="alert">
+				<g:eachError bean="${themeInstance}" var="error">
+				<li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><g:message error="${error}"/></li>
+				</g:eachError>
+			</ul>
+			</g:hasErrors>
+			<g:uploadForm url="[resource:themeInstance, action:'save']" >
+				<input type="file" name="background" />
+				<fieldset class="buttons">
+					<g:submitButton name="create" class="save" value="${message(code: 'default.button.create.label', default: 'Create')}" />
+				</fieldset>
+			</g:uploadForm>
+		</div>
+	</body>
+</html>
 
-#### theme/show.gsp
+```
 
-# Compilação e Deploy do Modelo
+#### theme/_form.gsp (foi removido)
+
+#### thme/edit.gsp (foi removido)
+
+#### theme/show.gsp (foi removido)
+
+# 4. Compilação e Deploy do Modelo
 
 Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
 
