@@ -655,25 +655,3 @@ Esse arquivo war contém uma aplicação *web* responsável pelas atividades rel
 Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**.
 
 Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
-
-# Compilação e Deploy do Modelo
-
-Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
-
-Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
- 
-```
-grails war
-```
- 
-Esse arquivo war contém uma aplicação *web* responsável pelas atividades relacionadas às customizações do jogo e deve possuir um diretório denominado **web-app/remar** que contém alguns itens essenciais para o modelo de jogo ser aceito na plataforma REMAR:
-
-* o arquivo **process.json**, que foi discutido anteriormente;
-
-* o diretório **source** que contém o código executável do jogo a ser customizado;
-
-* o diretório **images** que contém o arquivo do banner do jogo que será utilizado na plataforma REMAR. O formato do nome desse arquivo é **\<url-do-jogo\>-banner.png**. No caso de nosso exemplo, o nome do arquivo seria **demo-banner.png**. 
-
-Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**.
-
-Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
