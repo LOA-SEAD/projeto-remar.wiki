@@ -888,13 +888,52 @@ Esse arquivo war contém uma aplicação *web* responsável pelas atividades rel
 
 * o diretório **images** que contém o arquivo do banner do jogo que será utilizado na plataforma REMAR. O formato do nome desse arquivo é **\<url-do-jogo\>-banner.png**. No caso de nosso exemplo, o nome do arquivo seria **demo-banner.png**. 
 
-![Demo Banner](https://github.com/delanobeder/imagens-wiki/blob/master/demo-banner.png)
+Caso deseje, pode utilizar essa imagem: <a href="https://github.com/delanobeder/imagens-wiki/blob/master/demo-banner.png"><img src="https://github.com/delanobeder/imagens-wiki/blob/master/demo-banner.png" alt="Demo Banner" width="100">
 
-Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. 
+<br>
+
+Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
+
+<br>
 
 ![Upload WAR](https://github.com/delanobeder/imagens-wiki/blob/master/upload.png)
 
-Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**. Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
+# 5. Customização do Modelo
+
+Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**. 
+
+<br>
 
 ![Customização](https://github.com/delanobeder/imagens-wiki/blob/master/demo-remar.png)
 
+<br>
+
+A figura abaixo ilustra as tarefas previstas na customização do modelo de jogo **Demo**.
+
+<br>
+
+![Atividades de Customização](https://github.com/delanobeder/imagens-wiki/blob/master/demo-remar2.png)
+
+<br>
+
+A figura abaixo ilustra a customização do *conjunto de frases* a serem apresentadas.
+
+<br>
+
+![Customização - Frases](https://github.com/delanobeder/imagens-wiki/blob/master/demo-remar3.png)
+
+<br>
+
+A figura abaixo ilustra a customização da *imagem de fundo* a ser utilizada.
+
+<br>
+
+![Customização - Imagem](https://github.com/delanobeder/imagens-wiki/blob/master/demo-remar4.png)
+
+<br>
+
+E por fim, a figura abaixo apresenta a aplicação *web demo* resultado da customização (*conjunto de frases* e *imagem de fundo*).
+
+<br>
+
+![Customização - app](https://github.com/delanobeder/imagens-wiki/blob/master/demo3.png)
