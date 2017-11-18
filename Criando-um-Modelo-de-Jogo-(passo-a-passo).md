@@ -96,7 +96,7 @@ Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo co
 
 Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo web* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**).
 
-**Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/file/d/1YO2mu7IXHqu7mn2Nd5p-MKOEAKVxoQ9e/view?usp=sharing), necessita ser copiado para a pasta **web-app/remar/source** (Ver discussão na Seção [Compilação e Deploy do Modelo](#compilação-e-deploy-do-modelo)).
+**Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/open?id=1fknOpvRzIkFyWlXJfvjw296QS1r3kNhW), necessita ser copiado para a pasta **web-app/remar/source** (Ver discussão na Seção [Compilação e Deploy do Modelo](#compilação-e-deploy-do-modelo)).
 
 
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
@@ -161,20 +161,20 @@ Conforme pode-se observar, o processo de customização, representado pelo arqui
 
 A plataforma REMAR foi desenvolvida utilizando o framework de desenvolvimento [Grails](https://grails.org/). Dessa forma, advoga-se a utilização desse framework no desenvolvimento de novos modelos de jogos.
 
-## Classes de Domínio
+## Customização: Conjunto de frases
+
+Essa seção discute as atividades necessárias à implementação da tarefa de customização do **conjunto de frases**.
+
+### Classes de Domínio: Phrase.groovy
 
 Levando em consideração o padrão arquitetural MVC, as classes de domínio fazem parte do modelo (o M do MVC) de uma aplicação Grails. As classes de domínio são responsáveis pela representação dos dados gerenciados pela aplicação. Geralmente, cada classe de domínio está relacionada a uma tabela do banco de dados, onde seus atributos são concretizados em colunas da tabela.
 
-A definição das classes de domínio é o primeiro passo do processo de desenvolvimento de um modelo de jogo na plataforma REMAR. Ela é feita a partir da reflexão de quais dados precisam ser persistidos para fazer a customização de um jogo.
+A definição das classes de domínio é o primeiro passo do processo de desenvolvimento de uma tarefa de customização associada a um modelo de jogo na plataforma REMAR. Ela é feita a partir da reflexão de quais dados precisam ser persistidos para fazer a customizações possíveis de um jogo.
 
 Alguns exemplos de classes domínio: 
 + Classe Questão (para um jogo de perguntas)
 + Classe Peça (para um jogo de memória)
 + Classe Palavra (para um jogo que ensina ortografia)
-
-Abaixo está a demonstração do uso de duas classes domínio (Phrase e Theme):
-
-### Phrase.groovy
 
 A classe de domínio **Phrase** representa o **conjunto de frases** a serem apresentadas na aplicação *demo web* customizada.
 
@@ -197,7 +197,190 @@ class Phrase {
 }
 ```
 
-### Theme.groovy
+### Controlador: PhraseController
+
+Uma vez que a classe de domínio está criada, é preciso criar o controlador e as visões relacionados a essa classe de domínio. Na geração de tais artefatos de software será utilizada a abordagem *scaffolding* que é um termo adotado pelo framework Grails para a geração dos artefatos (controladores, visões, etc.) que implementam as operações CRUD.
+
+**Observação:** Para cada método correspondente a uma ação em um controlador é criada uma correspondente visão (arquivo com extensão **.gsp**). Por exemplo, a ação **show()** tem o correspondente **show.gsp**, enquanto a ação **create()** tem o correspondente **create.gsp**.
+
+Para criar o controlador **PhraseController** e as visões associadas, execute o seguinte comando:
+ 
+```
+grails generate-all br.ufscar.sead.loa.demo.remar.Phrase
+```
+**Observação:** O controlador **PhraseController** produzido pelo *scaffolding* foi alterado minimamente de forma a atender às características da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc). O controlador **PhraseController** contém as seguintes ações:
+
+* A ação **index()** é responsável por retornar a lista de instâncias. Essa lista é repassada para visão **index.gsp** que a apresenta em uma página HTML;
+
+* A ação **show()** é responsável por retornar os atributos de uma instância. Essa instância é repassada para a visão **show.gsp** que a apresenta em uma página HTML;
+
+* A ação **create()** é responsável por criar uma instância que é repassada (retornada) para a visão **create.gsp** (uma página que contém um formulário HTML);
+
+* Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação;
+
+* A ação **edit()** é responsável por recuperar uma instância a ser atualizada posteriormente. A instância recuperada é repassada (retornada) para a visão edit.gsp (uma página que contém um formulário HTML);
+
+* Quanto o formulário é submetido o método **update()** valida os dados e caso, tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação update() renderiza a visão **edit.gsp** novamente para que o usuário corriga os erros encontrados na validação; 
+
+* A ação **delete()** remove uma instância do banco de dados através da invocação do método **delete (flush:true)** no objeto a ser removido; e
+
+* Por fim, a ação **toJson()** cria o arquivo **frases.json** (saída da tarefa) a partir das frases selecionadas e finaliza a atividade de customização do **conjunto de frases**.
+
+```java
+package br.ufscar.sead.loa.demo.remar
+
+import grails.plugin.springsecurity.annotation.Secured
+import static org.springframework.http.HttpStatus.*
+import grails.transaction.Transactional
+import groovy.json.JsonBuilder
+import br.ufscar.sead.loa.remar.api.MongoHelper
+import grails.util.Environment
+
+
+@Secured(["isAuthenticated()"])
+@Transactional(readOnly = true)
+class PhraseController {
+
+    static allowedMethods = [save: "POST", update: "PUT", delete: "DELETE"]
+
+    def springSecurityService
+
+    def index(Integer max) {
+
+        if (params.t) {
+            session.taskId = params.t
+        }
+        session.user = springSecurityService.currentUser
+
+        def list = Phrase.findAllByAuthor(session.user.username)
+
+        render view: "index", model: [phraseInstanceList: list, phraseInstanceCount: list.size()]
+    }
+
+    def show(Phrase phraseInstance) {
+        respond phraseInstance
+    }
+
+    def create() {
+        respond new Phrase(params)
+    }
+
+    @Transactional
+    def save(Phrase phraseInstance) {
+        if (phraseInstance == null) {
+            notFound()
+            return
+        }
+
+        Phrase phrase = new Phrase();
+        phrase.id = phraseInstance.id
+        phrase.content = phraseInstance.content
+
+        if (phraseInstance.author == null) {
+            phraseInstance.author = session.user.username
+        }
+
+        phrase.author = phraseInstance.author
+        phrase.taskId = session.taskId as String
+        phrase.ownerId = session.user.id
+
+        if (phrase.hasErrors()) {
+            respond phrase.errors, view:'create'
+            return
+        }
+
+        phrase.save flush:true
+
+        redirect(action: 'index')
+    }
+
+    def edit(Phrase phraseInstance) {
+        respond phraseInstance
+    }
+
+    @Transactional
+    def update(Phrase phraseInstance) {
+        if (phraseInstance == null) {
+            notFound()
+            return
+        }
+
+        if (phraseInstance.hasErrors()) {
+            respond phraseInstance.errors, view:'edit'
+            return
+        }
+
+        phraseInstance.save flush:true
+
+        redirect(action: 'index')
+    }
+
+    @Transactional
+    def delete(Phrase phraseInstance) {
+
+        if (phraseInstance == null) {
+            notFound()
+            return
+        }
+
+        phraseInstance.delete flush:true
+
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.deleted.message', args: [message(code: 'Phrase.label', default: 'Phrase'), phraseInstance.id])
+                redirect action:"index", method:"GET"
+            }
+            '*'{ render status: NO_CONTENT }
+        }
+    }
+
+    def toJson() {
+        def list = Phrase.getAll(params.id ? params.id.split(',').toList() : null)
+        def builder = new JsonBuilder()
+        def json = builder(
+                list.collect { p ->
+                    ["frase"   : p.getContent().toUpperCase(),
+                     "autor"   : p.getAuthor()]
+                }
+        )
+
+        log.debug builder.toString()
+
+        def dataPath = servletContext.getRealPath("/data")
+        def userPath = new File(dataPath, "/" + springSecurityService.getCurrentUser().getId() + "/" + session.taskId)
+        userPath.mkdirs()
+
+        def fileName = "frases.json"
+        File file = new File("$userPath/$fileName");
+        PrintWriter pw = new PrintWriter(file);
+        pw.write('{ "frases":' + builder.toString() + '}');
+        pw.close();
+
+        String id = MongoHelper.putFile(file.absolutePath)
+
+        def port = request.serverPort
+        if (Environment.current == Environment.DEVELOPMENT) {
+            port = 8080
+        }
+
+        redirect uri: "http://${request.serverName}:${port}/process/task/complete/${session.taskId}", params: [files: id]
+    }
+
+    protected void notFound() {
+        request.withFormat {
+            form multipartForm {
+                flash.message = message(code: 'default.not.found.message', args: [message(code: 'phrase.label', default: 'Phrase'), params.id])
+                redirect action: "index", method: "GET"
+            }
+            '*'{ render status: NOT_FOUND }
+        }
+    }
+}
+```
+
+## Customização: Imagem de fundo
+
+#### Theme.groovy
 
 A classe de domínio **Theme** representa a **imagem de fundo** a ser apresentada na aplicação *demo web* customizada.
 
@@ -207,18 +390,34 @@ package br.ufscar.sead.loa.demo.remar
 class Theme {
 
     long ownerId
-    long taskId
 
     static constraints = {
         ownerId blank: false, nullable: false
-        taskId nullable: true
     }
 }
 ```
 
-## Controladores
+# Compilação e Deploy do Modelo
 
-## Visões
+Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
+
+Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
+ 
+```
+grails war
+```
+ 
+Esse arquivo war contém uma aplicação *web* responsável pelas atividades relacionadas às customizações do jogo e deve possuir um diretório denominado **web-app/remar** que contém alguns itens essenciais para o modelo de jogo ser aceito na plataforma REMAR:
+
+* o arquivo **process.json**, que foi discutido anteriormente;
+
+* o diretório **source** que contém o código executável do jogo a ser customizado;
+
+* o diretório **images** que contém o arquivo do banner do jogo que será utilizado na plataforma REMAR. O formato do nome desse arquivo é **\<url-do-jogo\>-banner.png**. No caso de nosso exemplo, o nome do arquivo seria **demo-banner.png**. 
+
+Para incorporar o modelo de jogo na plataforma REMAR, basta dar upload do arquivo *war* na área de desenvolvedor da plataforma **REMAR**. Após o upload, o jogo ficará sujeito à aprovação dos administradores da plataforma. Caso aprovado, o novo modelo de jogo estará disponível para utilização pelos usuários da plataforma **REMAR**.
+
+Para maiores informações sobre a compilação e *deploy* de modelo de jogos, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
 
 # Compilação e Deploy do Modelo
 
