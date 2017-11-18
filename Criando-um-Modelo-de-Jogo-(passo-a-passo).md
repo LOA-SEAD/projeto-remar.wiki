@@ -621,7 +621,7 @@ A visão **show.gsp** é responsável pela renderização de uma página HTML qu
 
 ## 3.2. Customização: Imagem de fundo
 
-Essa seção discute as atividades necessárias à implementação da tarefa de customização do **imagem de fundo**.
+Essa seção discute as atividades necessárias à implementação da tarefa de customização da **imagem de fundo**.
 
 ### 3.2.1. Classes de Domínio: Theme.groovy
 
@@ -653,13 +653,15 @@ Para criar o controlador **ThemeController** e as visões associadas, execute o 
 grails generate-all br.ufscar.sead.loa.demo.remar.Theme
 ```
 
-**Observação:** O controlador **ThemeController** produzido pelo *scaffolding* foi alterado de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). Em especial, decidiu-se que as operações de edição (ações **edit()** e **update()**), remoção (ação **delete()**) e apresentação (ação **show()**) não são necessárias e portanto as respectivas ações não serão implementadas.
+**Observação:** O controlador **ThemeController** produzido pelo *scaffolding* foi alterado de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
+
+Em especial, decidiu-se que as operações de edição (ações **edit()** e **update()**), remoção (ação **delete()**) e apresentação (ação **show()**) não são necessárias e portanto as respectivas ações não serão implementadas.
 
 * A ação **index()** é responsável por retornar a lista de instâncias. Essa lista é repassada para visão **index.gsp** que a apresenta em uma página HTML;
 
 * A ação **create()** é responsável por criar uma instância que é repassada (retornada) para a visão **create.gsp** (uma página que contém um formulário HTML);
 
-* Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação;
+* Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação. É importante mencionar que a ação **save()** recebe um arquivo *uploaded* e salva esse arquivo em um diretório. 
 
 * Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a atividade de customização da *imagem de fundo**.
 
@@ -759,11 +761,13 @@ class ThemeController {
 
 ### 3.2.3. Visões
 
-De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
+De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
 
 **Observação**: Desde que decidiu-se que as ações **edit()**, e **show()** do **ThemeController** não serão implementadas, as seguintes visões não são mais necessárias: **_form.gsp** e **edit.gsp** e **show.gsp**.
 
 #### theme/index.gsp
+
+A visão **index.gsp** apresenta uma lista de temas cadastrados. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à inserção do código JavaScript responsável pela seleção da imagem de fundo e submissão para a ação **finish()** do controlador **ThemeController** (ver discussão anterior sobre esse controlador e suas ações).
 
 ```html
 <%@ page import="br.ufscar.sead.loa.demo.remar.Theme" %>
@@ -796,14 +800,11 @@ De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas mi
 				<tbody>
 				<g:each in="${themeInstanceList}" status="i" var="themeInstance">
 					<tr data-id="${themeInstance.id}" class="${(i % 2) == 0 ? 'even' : 'odd'}">
-
 						<td>${themeInstance.id}</td>
 						<td><img src="/demo/data/${fieldValue(bean: themeInstance, field: "ownerId")}/themes/${fieldValue(bean: themeInstance, field: "id")}/bg.png" alt="" height="60px" width="60px"></td>
-					
 						<td>
 							<a class="waves-effect waves-light btn btn-select">X</a>
 						</td>
-					
 					</tr>
 				</g:each>
 				</tbody>
@@ -812,7 +813,6 @@ De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas mi
 				<g:paginate total="${themeInstanceCount ?: 0}" />
 			</div>
 		</div>
-
 		<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
 	<script>
 		$(".btn-select").click(function(){
@@ -820,12 +820,13 @@ De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas mi
 			window.top.location.href = "/demo/theme/finish/" + id;
 		})
 	</script>
-
 	</body>
 </html>
 ```
 
 #### theme/create.gsp
+
+A visão **create.gsp** é responsável pela renderização de uma página que contém um formulário HTML em que novas imagens de fundo podem ser cadastradas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à utilização da *tag* **<g:uploadForm>** que permite que arquivos sejam submetidos.
 
 ```html
 <!DOCTYPE html>
