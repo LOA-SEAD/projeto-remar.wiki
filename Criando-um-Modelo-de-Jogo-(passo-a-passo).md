@@ -208,7 +208,7 @@ Para criar o controlador **PhraseController** e as visões associadas, execute o
 ```
 grails generate-all br.ufscar.sead.loa.demo.remar.Phrase
 ```
-**Observação:** O controlador **PhraseController** produzido pelo *scaffolding* foi alterado minimamente de forma a atender às características da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc). O controlador **PhraseController** contém as seguintes ações:
+**Observação:** O controlador **PhraseController** produzido pelo *scaffolding* foi alterado minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc). O controlador **PhraseController** contém as seguintes ações:
 
 * A ação **index()** é responsável por retornar a lista de instâncias. Essa lista é repassada para visão **index.gsp** que a apresenta em uma página HTML;
 
@@ -376,6 +376,243 @@ class PhraseController {
         }
     }
 }
+```
+
+### Visões
+
+De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc).
+
+#### phrase/index.gsp
+
+A visão **index.gsp** apresenta uma lista de frases cadastradas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à inserção do código JavaScript responsável pela seleção do conjunto de frases e submissão para a ação **toJson()** do controlador **PhraseController** (ver discussão anterior sobre esse controlador e suas ações).
+
+```html
+<%@ page import="br.ufscar.sead.loa.demo.remar.Phrase" %>
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="layout" content="main">
+		<g:set var="entityName" value="${message(code: 'phrase.label', default: 'Phrase')}" />
+		<title><g:message code="default.list.label" args="[entityName]" /></title>
+	</head>
+	<body>
+		<div class="nav" role="navigation">
+			<ul>
+				<li><g:link class="create" action="create"><g:message code="default.new.label" args="[entityName]" /></g:link></li>
+			</ul>
+		</div>
+		<div id="list-phrase" class="content scaffold-list" role="main">
+			<h1><g:message code="default.list.label" args="[entityName]" /></h1>
+			<g:if test="${flash.message}">
+				<div class="message" role="status">${flash.message}</div>
+			</g:if>
+			<table id="generalTable">
+			<thead>
+					<tr>
+						<th><input type="checkbox" class="filled-in interno" id="checkAll" /><label for="checkAll"></label></th>
+						<th>Frase</th>
+					</tr>
+				</thead>
+				<tbody>
+				<g:each in="${phraseInstanceList}" status="i" var="phraseInstance">
+					<tr class="${(i % 2) == 0 ? 'even' : 'odd'}" data-id="${phraseInstance.id}">
+						<td><input type="checkbox" class="filled-in" id="filled-in-box-${phraseInstance.id}" /><label for="filled-in-box-${phraseInstance.id}"></label></td>
+						<td><g:link action="show" id="${phraseInstance.id}">${fieldValue(bean: phraseInstance, field: "content")}</g:link></td>
+					</tr>
+				</g:each>
+				</tbody>
+			</table>
+
+			<a class="waves-effect waves-light btn" id="save">Enviar</a>
+
+			<div class="pagination">
+				<g:paginate total="${phraseInstanceCount ?: 0}" />
+			</div>
+		</div>
+
+	<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+
+	<script>
+        $("#checkAll").click(function(){
+            $('input:checkbox').not(this).prop('checked', this.checked);
+        });
+
+        $('#save').click(function(){
+            var params = "";
+
+            var trs = $("#generalTable").children('tbody').children('tr');
+
+            $('input:checkbox:checked').each(function() {
+                params += $(this).closest("tr").attr('data-id') + ',';
+            });
+
+            if(params.length) {
+                params = params.substr(0, params.length -1);
+                window.top.location.href = "/demo/phrase/toJson/" + params;
+            }
+            else{
+				alert("Selecione pelo menos uma para enviar")
+            }
+
+        });
+	</script>
+	</body>
+</html>
+```
+
+#### phrase/_form.gsp
+
+O template **_form.gsp**, utilizado tanto pela visão **create.gsp** quanto pela visão **edit.gsp**, representa os campos que devem ser preenchidos/alterados durante a criação/edição de instâncias das
+classes de domínio. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à remoção de alguns campos (*ownerId* e *taskId*). Esses campos não precisam ser informados no formulário (são obtidos automaticamente).
+
+```html
+<%@ page import="br.ufscar.sead.loa.demo.remar.Phrase" %>
+
+<div class="fieldcontain ${hasErrors(bean: phraseInstance, field: 'content', 'error')} required">
+	<label for="content">
+		<g:message code="phrase.content.label" default="Content" />
+		<span class="required-indicator">*</span>
+	</label>
+	<g:textField name="content" maxlength="150" required="" value="${phraseInstance?.content}"/>
+
+</div>
+```
+
+#### phrase/create.gsp
+
+A visão **create.gsp** é responsável pela renderização de uma página que contém um formulário HTML em que novas frases podem ser cadastradas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à remoção de alguns links desnecessários.
+
+```html
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="layout" content="main">
+		<g:set var="entityName" value="${message(code: 'phrase.label', default: 'Phrase')}" />
+		<title><g:message code="default.create.label" args="[entityName]" /></title>
+	</head>
+	<body>
+		<div class="nav" role="navigation">
+			<ul>
+				<li><g:link class="list" action="index"><g:message code="default.list.label" args="[entityName]" /></g:link></li>
+			</ul>
+		</div>
+		<div id="create-phrase" class="content scaffold-create" role="main">
+			<h1><g:message code="default.create.label" args="[entityName]" /></h1>
+			<g:if test="${flash.message}">
+			<div class="message" role="status">${flash.message}</div>
+			</g:if>
+			<g:hasErrors bean="${phraseInstance}">
+			<ul class="errors" role="alert">
+				<g:eachError bean="${phraseInstance}" var="error">
+				<li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><g:message error="${error}"/></li>
+				</g:eachError>
+			</ul>
+			</g:hasErrors>
+			<g:form url="[resource:phraseInstance, action:'save']" >
+				<fieldset class="form">
+					<g:render template="form"/>
+				</fieldset>
+				<fieldset class="buttons">
+					<g:submitButton name="create" class="save" value="${message(code: 'default.button.create.label', default: 'Create')}" />
+				</fieldset>
+			</g:form>
+		</div>
+	</body>
+</html>
+
+```
+
+#### phrase/edit.gsp
+
+A visão **edit.gsp** é responsável pela renderização de uma página que contém um formulário HTML em que frases cadastradas podem ser editadas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à remoção de alguns links desnecessários.
+
+```html
+<%@ page import="br.ufscar.sead.loa.demo.remar.Phrase" %>
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="layout" content="main">
+		<g:set var="entityName" value="${message(code: 'phrase.label', default: 'Phrase')}" />
+		<title><g:message code="default.edit.label" args="[entityName]" /></title>
+	</head>
+	<body>
+		<div class="nav" role="navigation">
+			<ul>
+				<li><g:link class="list" action="index"><g:message code="default.list.label" args="[entityName]" /></g:link></li>
+			</ul>
+		</div>
+		<div id="edit-phrase" class="content scaffold-edit" role="main">
+			<h1><g:message code="default.edit.label" args="[entityName]" /></h1>
+			<g:if test="${flash.message}">
+			<div class="message" role="status">${flash.message}</div>
+			</g:if>
+			<g:hasErrors bean="${phraseInstance}">
+			<ul class="errors" role="alert">
+				<g:eachError bean="${phraseInstance}" var="error">
+				<li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><g:message error="${error}"/></li>
+				</g:eachError>
+			</ul>
+			</g:hasErrors>
+			<g:form url="[resource:phraseInstance, action:'update']" method="PUT" >
+				<g:hiddenField name="version" value="${phraseInstance?.version}" />
+				<fieldset class="form">
+					<g:render template="form"/>
+				</fieldset>
+				<fieldset class="buttons">
+					<g:actionSubmit class="save" action="update" value="${message(code: 'default.button.update.label', default: 'Update')}" />
+				</fieldset>
+			</g:form>
+		</div>
+	</body>
+</html>
+
+```
+
+#### phrase/show.gsp
+
+A visão **show.gsp** é responsável pela renderização de uma página HTML que apresenta os atributos (campos) de uma instância da classe de domínio **Phrase**. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à remoção de alguns campos (*ownerId* e *taskId*). Esses campos são obtidos automaticamente e portanto não tem necessidade de apresentá-los nessa visão.
+
+```html
+<%@ page import="br.ufscar.sead.loa.demo.remar.Phrase" %>
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="layout" content="main">
+		<g:set var="entityName" value="${message(code: 'phrase.label', default: 'Phrase')}" />
+		<title><g:message code="default.show.label" args="[entityName]" /></title>
+	</head>
+	<body>
+		<div class="nav" role="navigation">
+			<ul>
+				<li><g:link class="list" action="index"><g:message code="default.list.label" args="[entityName]" /></g:link></li>
+			</ul>
+		</div>
+		<div id="show-phrase" class="content scaffold-show" role="main">
+			<h1><g:message code="default.show.label" args="[entityName]" /></h1>
+			<g:if test="${flash.message}">
+			<div class="message" role="status">${flash.message}</div>
+			</g:if>
+			<ol class="property-list phrase">
+			
+				<g:if test="${phraseInstance?.content}">
+				<li class="fieldcontain">
+					<span id="content-label" class="property-label"><g:message code="phrase.content.label" default="Content" /></span>
+					
+						<span class="property-value" aria-labelledby="content-label"><g:fieldValue bean="${phraseInstance}" field="content"/></span>
+					
+				</li>
+				</g:if>
+			
+			</ol>
+			<g:form url="[resource:phraseInstance, action:'delete']" method="DELETE">
+				<fieldset class="buttons">
+					<g:link class="edit" action="edit" resource="${phraseInstance}"><g:message code="default.button.edit.label" default="Edit" /></g:link>
+					<g:actionSubmit class="delete" action="delete" value="${message(code: 'default.button.delete.label', default: 'Delete')}" onclick="return confirm('${message(code: 'default.button.delete.confirm.message', default: 'Are you sure?')}');" />
+				</fieldset>
+			</g:form>
+		</div>
+	</body>
+</html>
 ```
 
 ## Customização: Imagem de fundo
