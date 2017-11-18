@@ -1,5 +1,7 @@
 Este documento descreve os passos necessários para criar um novo modelo de jogo a ser integrado à plataforma **REMAR**.
 
+# 1. Setup
+
 O repositório da plataforma REMAR contém um projeto **Template** que pode ser utilizado como base para novos modelos de jogos. Advoga-se que os desenvolvedores de novos modelos de jogos utilizem esse projeto como base.
 
 ## Clone do repositório:
@@ -92,12 +94,11 @@ dataSource.username=root
 
 Nele são definidos o usuário e senha do banco de dados, sua *url* de acordo com a porta em uso e outros dados atrelados à este aspecto de armazenamento de dados por parte da aplicação.
 
-# Definição dos pontos de customização
+# 2. Definição dos pontos de customização
 
 Assim, podemos agora começar a modelar o nosso exemplo, que se baseará, de uma aplicação *demo web* em que o conteúdo pode ser customizado (**conjunto de frases** e a **imagem de fundo**).
 
 **Observação:** o código-fonte base (HTML, CSS, Javascript, etc), disponível no seguinte [link](https://drive.google.com/open?id=1fknOpvRzIkFyWlXJfvjw296QS1r3kNhW), necessita ser copiado para a pasta **web-app/remar/source** (Ver discussão na Seção [Compilação e Deploy do Modelo](#compilação-e-deploy-do-modelo)).
-
 
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
 
@@ -155,17 +156,19 @@ Dessa forma, é necessário definir, no diretório **web-app/remar/**, o arquivo
     }
 }
 ```
-Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos na Seção [Controladores](#controladores)).
+Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos na Seção [ ](#controladores)).
 
-# Desenvolvimento da aplicação *web* (Arquitetura MVC)
+# 3. Desenvolvimento da aplicação *web* (Arquitetura MVC)
 
 A plataforma REMAR foi desenvolvida utilizando o framework de desenvolvimento [Grails](https://grails.org/). Dessa forma, advoga-se a utilização desse framework no desenvolvimento de novos modelos de jogos.
 
-## Customização: Conjunto de frases
+Conforme discutido anteriormente, no contexto da aplicação *demo web*, há 2 atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). Discutiremos o desenvolvimento dessas atividades nessa seção.
+
+## 3.1. Customização: Conjunto de frases
 
 Essa seção discute as atividades necessárias à implementação da tarefa de customização do **conjunto de frases**.
 
-### Classes de Domínio: Phrase.groovy
+### 3.1.1. Classes de Domínio: Phrase.groovy
 
 Levando em consideração o padrão arquitetural MVC, as classes de domínio fazem parte do modelo (o M do MVC) de uma aplicação Grails. As classes de domínio são responsáveis pela representação dos dados gerenciados pela aplicação. Geralmente, cada classe de domínio está relacionada a uma tabela do banco de dados, onde seus atributos são concretizados em colunas da tabela.
 
@@ -197,7 +200,7 @@ class Phrase {
 }
 ```
 
-### Controlador: PhraseController
+### 3.1.2. Controlador: PhraseController
 
 Uma vez que a classe de domínio está criada, é preciso criar o controlador e as visões relacionados a essa classe de domínio. Na geração de tais artefatos de software será utilizada a abordagem *scaffolding* que é um termo adotado pelo framework Grails para a geração dos artefatos (controladores, visões, etc.) que implementam as operações CRUD.
 
@@ -378,7 +381,7 @@ class PhraseController {
 }
 ```
 
-### Visões
+### 3.1.3. Visões
 
 De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc).
 
@@ -615,7 +618,11 @@ A visão **show.gsp** é responsável pela renderização de uma página HTML qu
 </html>
 ```
 
-## Customização: Imagem de fundo
+## 3.2. Customização: Imagem de fundo
+
+Essa seção discute as atividades necessárias à implementação da tarefa de customização do **imagem de fundo**.
+
+### 3.2.1. Classes de Domínio: Theme.groovy
 
 #### Theme.groovy
 
@@ -633,6 +640,20 @@ class Theme {
     }
 }
 ```
+
+### 3.2.2. Controlador: ThemeController
+
+### 3.2.3. Visões
+
+#### theme/index.gsp
+
+#### theme/_form.gsp (foi removido)
+
+#### theme/create.gsp
+
+#### thme/edit.gsp
+
+#### theme/show.gsp
 
 # Compilação e Deploy do Modelo
 
