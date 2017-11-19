@@ -942,5 +942,5 @@ E por fim, a figura abaixo apresenta a aplicação *web demo* resultado da custo
 
 Parabéns!!
 Agora você já sabe como criar as páginas de customização para o seu jogo e já pode colocá-lo dentro no REMAR. <br>
-Lembre-se que esses são os passos básicos da criação da customização de um exemplo simples (frases e tema). Para conferir exemplos mais completos, você pode acessar as pastas dos jogos aqui dentro do repositório projeto-remar. <br>
+Lembre-se que esses são os passos básicos da criação da customização de um exemplo simples (frases e tema). Para conferir exemplos mais completos, você pode acessar as pastas dos jogos aqui dentro do repositório projeto-remar. <br> <br> 
 Obrigado por ler até aqui e mãos à obra!
