@@ -113,7 +113,7 @@ dataSource.dbHost=mongodb
 recaptchaSecret=RECAPTCHA_SECRET
 sendGridApiKey=SENDGRID_API_KEY
 ```
-**Nota**: No código-fonte, presente no repositório, já contempla uma configuração padrão do _recaptchaSecret_ e _sendGridApiKey_). 
+**Nota**: No código-fonte, presente no repositório, já contempla uma configuração padrão do _recaptchaSecret_ e _sendGridApiKey_. 
 
 Caso deseje alterar a configuração padrão, a _recaptchaSecret_ pode ser obtida gratuitamente [neste link](https://www.google.com/recaptcha/intro/index.html) e _sendGridApiKey_ pode ser obtida gratuitamente criando uma conta em https://sendgrid.com.
 
