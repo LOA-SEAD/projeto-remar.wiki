@@ -665,7 +665,7 @@ Em especial, decidiu-se que as operações de edição (ações **edit()** e **u
 
 * A ação **create()** é responsável por criar uma instância que é repassada (retornada) para a visão **create.gsp** (uma página que contém um formulário HTML);
 
-* Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação. É importante mencionar que a ação **save()** recebe um arquivo *uploaded* e salva esse arquivo em um diretório. 
+* Quando o formulário é submetido, a ação **save()** valida os dados e, caso tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação. É importante mencionar que a ação **save()** recebe um arquivo *uploaded* e salva esse arquivo em um diretório. 
 
 * Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a atividade de customização da **imagem de fundo**.
 
