@@ -160,7 +160,7 @@ Dessa forma, é necessário definir, no diretório **web-app/remar/**, o arquivo
     }
 }
 ```
-Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos na Seção [ ](#controladores)).
+Conforme pode-se observar, o processo de customização, representado pelo arquivo **process.json**, é composto por duas tarefas (sendo uma opcional). Cada tarefa é responsável pela implementação das atividades de customização previstas (**conjunto de frases** e a **imagem de fundo**). As tarefas são implementadas como controladores (discutidos nas Seções [PhaseController](#312-controlador-phrasecontroller) e [Theme Controller](#322-controlador-themecontroller)).
 
 # 3. Desenvolvimento da aplicação *web* (Arquitetura MVC)
 
