@@ -2,23 +2,52 @@ Este documento descreve os passos necessários para criar um novo modelo de jogo
 
 # 1. Setup
 
-O repositório da plataforma REMAR contém um projeto **Template** que pode ser utilizado como base para novos modelos de jogos. Advoga-se que os desenvolvedores de novos modelos de jogos utilizem esse projeto como base.
+## Instalação do Java
+
+Caso você não tenha o Java instalado em seu ambiente, é necessário instalá-lo utlizando os comandos:
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get -y install oracle-java8-installer oracle-java8-set-default
+sed -i '$ a export JAVA_HOME=/usr/lib/jvm/java-8-oracle' ~/.bashrc
+```
+**Observação:** A descrição dos comandos acima foi baseada na execução em uma máquina **Ubuntu 16.04 LTS**. Caso o leitor esteja utilizando um ambiente de desenvolvimento distinto, solicita-se que acesse o seguinte [link](https://www.java.com/pt_BR/download/help/download_options.xml) para maiores informações sobre a instalação do Java em seu ambiente.
+
+## Instalação do Grails
+
+Caso você não tenha o Grails instalado em seu ambiente, é necessário instalá-lo utlizando os comandos:
+
+```
+curl -s get.sdkman.io | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install grails 2.4.5
+```
+
+**Observação:** A descrição dos comandos acima foi baseada na execução em uma máquina **Ubuntu 16.04 LTS**. Caso o leitor esteja utilizando um ambiente de desenvolvimento distinto, solicita-se que acesse o seguinte [link](https://grails.org/download.html) para maiores informações sobre a instalação do Grails em seu ambiente.
 
 ## Clone do repositório:
 
+O repositório da plataforma REMAR contém um projeto **Template** que pode ser utilizado como base para novos modelos de jogos. Advoga-se que os desenvolvedores de novos modelos de jogos utilizem esse projeto como base.
+
 Para isso, o primeiro passo é clonar o repositório do Projeto REMAR colocando o seguinte comando no terminal:
 
-    git clone https://github.com/LOA-SEAD/projeto-remar.git
+```
+git clone https://github.com/LOA-SEAD/projeto-remar.git
+```
 
-Caso você não tenha o GIT instalado em sua máquina, basta instalá-lo utlizando o comando:
+Caso você não tenha o GIT instalado em seu ambiente, é necessário instalá-lo utlizando o comando:
+```
+sudo apt-get install git
+```
 
-    sudo apt-get install git
+**Observação:** A descrição dos comandos acima foi baseada na execução em uma máquina **Ubuntu 16.04 LTS**. Caso o leitor esteja utilizando um ambiente de desenvolvimento distinto, solicita-se que acesse o seguinte [link](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) para maiores informações sobre a instalação do GIT em seu ambiente.
 
 ## Cópia:
 
 Após a clonagem do repositório, é possível encontrar o projeto **Template** na pasta raiz:
 
- ![Localização do projeto Template](https://user-images.githubusercontent.com/2916159/32781201-505a5946-c92b-11e7-958c-80fc830acb40.png)
+![Localização do projeto Template](https://user-images.githubusercontent.com/2916159/32781201-505a5946-c92b-11e7-958c-80fc830acb40.png)
 
 Podemos copiar todo seu conteúdo para uma pasta com o nome do novo modelo (como exemplo utilizaremos **Demo**):
 
@@ -106,13 +135,13 @@ Assim, podemos agora começar a modelar o nosso exemplo, que se baseará em uma 
 
 Todos os modelos de jogos integrados à plataforma REMAR devem conter um processo de customização (representado pelo arquivo **process.json**). Um processo é composto por diversas tarefas (*tasks*), que por sua vez possuem uma ou mais saídas (*outputs*). As saídas (*outputs*) representam arquivos, presentes no código-fonte do jogo, que serão substituídos durante o processo de customização. Para maiores informações sobre o conteúdo do arquivo **process.json**, acesse o [Manual de Desenvolvedor REMAR](https://github.com/LOA-SEAD/projeto-remar/blob/master/Template/Manual.pdf).
 
-As tarefas são implementados como controladores Grails (arquitetura MVC) e possuem a responsabilidade pela implementação das atividades de customização previstas em um jogo. Ou seja, é responsabilidade das tarefas:
+As tarefas (*tasks*) são implementadas como controladores Grails (arquitetura MVC) e possuem a responsabilidade pela implementação das atividades de customização previstas em um jogo. Ou seja, é responsabilidade das tarefas:
 
 * disponibilizar uma interface *web* (visões associadas ao controlador) para que as informações associadas a cada customização prevista sejam informadas;
 
-* criar os outputs customizados; e
+* criar as saídas (*outputs*) customizadas; e
 
-* enviar os outputs à plataforma REMAR para que este produza e publique uma nova instância customizada do jogo.
+* enviar as saídas (*outputs*) à plataforma REMAR para que este produza e publique uma nova instância customizada do jogo.
 
 Dessa forma, é necessário definir, no diretório **web-app/remar/**, o arquivo **process.json** que possui a seguinte estrutura:
 ```json
@@ -228,11 +257,11 @@ grails generate-all br.ufscar.sead.loa.demo.remar.Phrase
 
 * A ação **edit()** é responsável por recuperar uma instância a ser atualizada posteriormente. A instância recuperada é repassada (retornada) para a visão edit.gsp (uma página que contém um formulário HTML);
 
-* Quanto o formulário é submetido o método **update()** valida os dados e, caso tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação update() renderiza a visão **edit.gsp** novamente para que o usuário corriga os erros encontrados na validação; 
+* Quanto o formulário é submetido o método **update()** valida os dados e, caso tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **update()** renderiza a visão **edit.gsp** novamente para que o usuário corriga os erros encontrados na validação; 
 
 * A ação **delete()** remove uma instância do banco de dados através da invocação do método **delete (flush:true)** no objeto a ser removido; e
 
-* Por fim, a ação **toJson()** cria o arquivo **frases.json** (saída da tarefa) a partir das frases selecionadas e finaliza a atividade de customização do **conjunto de frases**.
+* Por fim, a ação **toJson()** cria o arquivo **frases.json** (saída da tarefa) a partir das frases selecionadas e finaliza a tarefa (*task*) responsável pela atividade de customização do **conjunto de frases**.
 
 ```java
 package br.ufscar.sead.loa.demo.remar
@@ -347,7 +376,7 @@ class PhraseController {
         def builder = new JsonBuilder()
         def json = builder(
                 list.collect { p ->
-                    ["frase"   : p.getContent().toUpperCase(),
+                    ["frase"   : p.getContent(),
                      "autor"   : p.getAuthor()]
                 }
         )
@@ -388,90 +417,95 @@ class PhraseController {
 
 ### 3.1.3. Visões
 
-De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc).
+As visões produzidas pelo *scaffolding* também foram alteradas minimamente de forma a atender às características da customização de frases e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **frases.json**, etc).
 
 #### phrase/index.gsp
 
-A visão **index.gsp** apresenta uma lista de frases cadastradas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à inserção do código JavaScript responsável pela seleção do conjunto de frases e submissão para a ação **toJson()** do controlador **PhraseController** (ver discussão anterior sobre esse controlador e suas ações).
+A visão **index.gsp** apresenta uma lista de frases cadastradas (instâncias da classe de Domínio **Phrase**). A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à inserção do código JavaScript responsável pela seleção do conjunto de frases e submissão para a ação **toJson()** do controlador **PhraseController** (ver discussão anterior sobre esse controlador e suas ações).
 
 ```html
 <%@ page import="br.ufscar.sead.loa.demo.remar.Phrase" %>
 <!DOCTYPE html>
 <html>
-	<head>
-		<meta name="layout" content="main">
-		<g:set var="entityName" value="${message(code: 'phrase.label', default: 'Phrase')}" />
-		<title><g:message code="default.list.label" args="[entityName]" /></title>
-	</head>
-	<body>
-		<div class="nav" role="navigation">
-			<ul>
-				<li><g:link class="create" action="create"><g:message code="default.new.label" args="[entityName]" /></g:link></li>
-			</ul>
-		</div>
-		<div id="list-phrase" class="content scaffold-list" role="main">
-			<h1><g:message code="default.list.label" args="[entityName]" /></h1>
-			<g:if test="${flash.message}">
-				<div class="message" role="status">${flash.message}</div>
-			</g:if>
-			<table id="generalTable">
-			<thead>
-					<tr>
-						<th><input type="checkbox" class="filled-in interno" id="checkAll" /><label for="checkAll"></label></th>
-						<th>Frase</th>
-					</tr>
-				</thead>
-				<tbody>
-				<g:each in="${phraseInstanceList}" status="i" var="phraseInstance">
-					<tr class="${(i % 2) == 0 ? 'even' : 'odd'}" data-id="${phraseInstance.id}">
-						<td><input type="checkbox" class="filled-in" id="filled-in-box-${phraseInstance.id}" /><label for="filled-in-box-${phraseInstance.id}"></label></td>
-						<td><g:link action="show" id="${phraseInstance.id}">${fieldValue(bean: phraseInstance, field: "content")}</g:link></td>
-					</tr>
-				</g:each>
-				</tbody>
-			</table>
+<head>
+	<meta name="layout" content="main">
+	<g:set var="entityName" value="${message(code: 'phrase.label', default: 'Phrase')}"/>
+	<title><g:message code="default.list.label" args="[entityName]"/></title>
+</head>
 
-			<a class="waves-effect waves-light btn" id="save">Enviar</a>
+<body>
+<div class="nav" role="navigation">
+	<ul>
+		<li><g:link class="create" action="create"><g:message code="default.new.label"
+															  args="[entityName]"/></g:link></li>
+	</ul>
+</div>
 
-			<div class="pagination">
-				<g:paginate total="${phraseInstanceCount ?: 0}" />
-			</div>
-		</div>
+<div id="list-phrase" class="content scaffold-list" role="main">
+	<h1><g:message code="default.list.label" args="[entityName]"/></h1>
+	<g:if test="${flash.message}">
+		<div class="message" role="status">${flash.message}</div>
+	</g:if>
+	<table id="generalTable">
+		<thead>
+		<tr>
+			<th><input type="checkbox" class="filled-in interno" id="checkAll"/><label for="checkAll"></label></th>
+			<th>Frase</th>
+		</tr>
+		</thead>
+		<tbody>
+		<g:each in="${phraseInstanceList}" status="i" var="phraseInstance">
+			<tr class="${(i % 2) == 0 ? 'even' : 'odd'}" data-id="${phraseInstance.id}">
+				<td><input type="checkbox" class="filled-in" id="filled-in-box-${phraseInstance.id}"/><label
+						for="filled-in-box-${phraseInstance.id}"></label></td>
+				<td><g:link action="show"
+							id="${phraseInstance.id}">${fieldValue(bean: phraseInstance, field: "content")}</g:link></td>
+			</tr>
+		</g:each>
+		</tbody>
+	</table>
 
-	<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+	<a class="waves-effect waves-light btn" id="save">Enviar</a>
 
-	<script>
-        $("#checkAll").click(function(){
-            $('input:checkbox').not(this).prop('checked', this.checked);
+	<div class="pagination">
+		<g:paginate total="${phraseInstanceCount ?: 0}"/>
+	</div>
+</div>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+
+<script>
+    $("#checkAll").click(function () {
+        $('input:checkbox').not(this).prop('checked', this.checked);
+    });
+
+    $('#save').click(function () {
+        var params = "";
+
+        var trs = $("#generalTable").children('tbody').children('tr');
+
+        $('input:checkbox:checked').each(function () {
+            params += $(this).closest("tr").attr('data-id') + ',';
         });
 
-        $('#save').click(function(){
-            var params = "";
+        if (params.length) {
+            params = params.substr(0, params.length - 1);
+            window.top.location.href = "/demo/phrase/toJson/" + params;
+        }
+        else {
+            alert("Selecione pelo menos uma para enviar")
+        }
 
-            var trs = $("#generalTable").children('tbody').children('tr');
-
-            $('input:checkbox:checked').each(function() {
-                params += $(this).closest("tr").attr('data-id') + ',';
-            });
-
-            if(params.length) {
-                params = params.substr(0, params.length -1);
-                window.top.location.href = "/demo/phrase/toJson/" + params;
-            }
-            else{
-				alert("Selecione pelo menos uma para enviar")
-            }
-
-        });
-	</script>
-	</body>
+    });
+</script>
+</body>
 </html>
 ```
 
 #### phrase/_form.gsp
 
-O template **_form.gsp**, utilizado tanto pela visão **create.gsp** quanto pela visão **edit.gsp**, representa os campos que devem ser preenchidos/alterados durante a criação/edição de instâncias das
-classes de domínio. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à remoção de alguns campos (*ownerId* e *taskId*). Esses campos não precisam ser informados no formulário (são obtidos automaticamente).
+O template **_form.gsp**, utilizado tanto pela visão **create.gsp** quanto pela visão **edit.gsp**, representa os campos que devem ser preenchidos/alterados durante a criação/edição de instâncias da
+classe de domínio **Phrase**. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à remoção de alguns campos (*ownerId* e *taskId*). Esses campos não precisam ser informados no formulário (são obtidos automaticamente).
 
 ```html
 <%@ page import="br.ufscar.sead.loa.demo.remar.Phrase" %>
@@ -667,7 +701,7 @@ Em especial, decidiu-se que as operações de edição (ações **edit()** e **u
 
 * Quando o formulário é submetido, a ação **save()** valida os dados e, caso tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação. É importante mencionar que a ação **save()** recebe um arquivo *uploaded* e salva esse arquivo em um diretório. 
 
-* Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a atividade de customização da **imagem de fundo**.
+* Por fim, a ação **finish()** cria o arquivo **bg.png** (saída da tarefa) a partir da imagem selecionada e finaliza a tarefa (*task*) responsável pela atividade de customização da **imagem de fundo**.
 
 ```Java
 package br.ufscar.sead.loa.demo.remar
@@ -765,13 +799,13 @@ class ThemeController {
 
 ### 3.2.3. Visões
 
-De forma semelhante às visões produzidas pelo *scaffolding* foram alteradas de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
+As visões produzidas pelo *scaffolding* também foram alteradas de forma a atender às características da customização da imagem de fundo e/ou da plataforma REMAR (autenticação de usuários, geração do arquivo **bg.png**, etc). 
 
 **Observação**: Desde que decidiu-se que as ações **edit()**, e **show()** do **ThemeController** não serão implementadas, as seguintes visões não são mais necessárias: **_form.gsp** e **edit.gsp** e **show.gsp**.
 
 #### theme/index.gsp
 
-A visão **index.gsp** apresenta uma lista de temas cadastrados. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à inserção do código JavaScript responsável pela seleção da imagem de fundo e submissão para a ação **finish()** do controlador **ThemeController** (ver discussão anterior sobre esse controlador e suas ações).
+A visão **index.gsp** apresenta uma lista de temas (imagens de fundo) cadastrados. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à inserção do código JavaScript responsável pela seleção da imagem de fundo e submissão para a ação **finish()** do controlador **ThemeController** (ver discussão anterior sobre esse controlador e suas ações).
 
 ```html
 <%@ page import="br.ufscar.sead.loa.demo.remar.Theme" %>
@@ -830,7 +864,7 @@ A visão **index.gsp** apresenta uma lista de temas cadastrados. A principal alt
 
 #### theme/create.gsp
 
-A visão **create.gsp** é responsável pela renderização de uma página que contém um formulário HTML em que novas imagens de fundo podem ser cadastradas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à utilização da *tag* **<g:uploadForm>** que permite que arquivos sejam submetidos.
+A visão **create.gsp** é responsável pela renderização de uma página que contém um formulário HTML em que novas imagens de fundo podem ser cadastradas. A principal alteração nessa visão (em relação ao *scaffolding*) encontra-se relacionada à utilização da *tag* **<g:uploadForm>** que permite que arquivos sejam submetidos em um formulário HTML.
 
 ```html
 <!DOCTYPE html>
@@ -932,15 +966,19 @@ A figura abaixo ilustra a customização da **imagem de fundo** a ser utilizada.
 
 <br>
 
-E por fim, a figura abaixo apresenta a aplicação *web demo* resultado da customização (**conjunto de frases** e **imagem de fundo**).
+E por fim, a figura abaixo apresenta a aplicação *web demo* que é resultante da customização (**conjunto de frases** e **imagem de fundo**).
 
 <br>
 
 ![Customização - app](https://github.com/delanobeder/imagens-wiki/blob/master/demo3.png)
 
-# 6. Conclusão
+# 6. Considerações finais
 
 Parabéns!!
-Agora você já sabe como criar as páginas de customização para o seu jogo e já pode colocá-lo dentro no REMAR. <br>
-Lembre-se que esses são os passos básicos da criação da customização de um exemplo simples (frases e tema). Para conferir exemplos mais completos, você pode acessar as pastas dos jogos aqui dentro do repositório projeto-remar. <br> <br> 
+Agora você já sabe como criar as páginas de customização para o seu jogo e já pode integrá-lo à plataforma **REMAR**. 
+
+Lembre-se que esses são os passos básicos da criação da customização de um exemplo simples (**conjunto de frases** e **imagem de fundo**). Para conferir exemplos mais completos, sugere-se que acesse os projetos/diretórios (modelos de jogos) presentes no repositório do Projeto REMAR. 
+
+![Localização do projeto Template](https://user-images.githubusercontent.com/2916159/32781201-505a5946-c92b-11e7-958c-80fc830acb40.png)
+
 Obrigado por ler até aqui e mãos à obra!
