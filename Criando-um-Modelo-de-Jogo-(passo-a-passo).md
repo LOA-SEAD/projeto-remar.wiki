@@ -872,7 +872,7 @@ A visão **create.gsp** é responsável pela renderização de uma página que c
 
 # 4. Compilação e Deploy do Modelo
 
-Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
+Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web Application Archive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
 
 Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
  
