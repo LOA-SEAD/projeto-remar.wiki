@@ -253,11 +253,11 @@ grails generate-all br.ufscar.sead.loa.demo.remar.Phrase
 
 * A ação **create()** é responsável por criar uma instância que é repassada (retornada) para a visão **create.gsp** (uma página que contém um formulário HTML);
 
-* Quando o formulário é submetido, a ação **save()** valida os dados e, caso tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação;
+* Quando o formulário é submetido, a ação **save()** valida os dados e, caso tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corrija os erros encontrados na validação;
 
 * A ação **edit()** é responsável por recuperar uma instância a ser atualizada posteriormente. A instância recuperada é repassada (retornada) para a visão edit.gsp (uma página que contém um formulário HTML);
 
-* Quanto o formulário é submetido o método **update()** valida os dados e, caso tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **update()** renderiza a visão **edit.gsp** novamente para que o usuário corriga os erros encontrados na validação; 
+* Quanto o formulário é submetido o método **update()** valida os dados e, caso tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **update()** renderiza a visão **edit.gsp** novamente para que o usuário corrija os erros encontrados na validação; 
 
 * A ação **delete()** remove uma instância do banco de dados através da invocação do método **delete (flush:true)** no objeto a ser removido; e
 
@@ -272,7 +272,6 @@ import grails.transaction.Transactional
 import groovy.json.JsonBuilder
 import br.ufscar.sead.loa.remar.api.MongoHelper
 import grails.util.Environment
-
 
 @Secured(["isAuthenticated()"])
 @Transactional(readOnly = true)
@@ -436,8 +435,7 @@ A visão **index.gsp** apresenta uma lista de frases cadastradas (instâncias da
 <body>
 <div class="nav" role="navigation">
 	<ul>
-		<li><g:link class="create" action="create"><g:message code="default.new.label"
-															  args="[entityName]"/></g:link></li>
+		<li><g:link class="create" action="create"><g:message code="default.new.label" args="[entityName]"/></g:link></li>
 	</ul>
 </div>
 
@@ -456,10 +454,8 @@ A visão **index.gsp** apresenta uma lista de frases cadastradas (instâncias da
 		<tbody>
 		<g:each in="${phraseInstanceList}" status="i" var="phraseInstance">
 			<tr class="${(i % 2) == 0 ? 'even' : 'odd'}" data-id="${phraseInstance.id}">
-				<td><input type="checkbox" class="filled-in" id="filled-in-box-${phraseInstance.id}"/><label
-						for="filled-in-box-${phraseInstance.id}"></label></td>
-				<td><g:link action="show"
-							id="${phraseInstance.id}">${fieldValue(bean: phraseInstance, field: "content")}</g:link></td>
+				<td><input type="checkbox" class="filled-in" id="filled-in-box-${phraseInstance.id}"/><label for="filled-in-box-${phraseInstance.id}"></label></td>
+				<td><g:link action="show" id="${phraseInstance.id}">${fieldValue(bean: phraseInstance, field: "content")}</g:link></td>
 			</tr>
 		</g:each>
 		</tbody>
@@ -906,7 +902,7 @@ A visão **create.gsp** é responsável pela renderização de uma página que c
 
 # 4. Compilação e Deploy do Modelo
 
-Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web Application Archive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
+Todos os modelos de jogos, a serem submetidos à plataforma REMAR, devem ser compilados em um arquivo war (do inglês *Web Application Resource* ou Web *Application ARchive*) que é um arquivo usado para distribuir uma coleção de recursos que, juntos, constituem uma aplicação *web*.
 
 Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
  
