@@ -224,11 +224,11 @@ grails generate-all br.ufscar.sead.loa.demo.remar.Phrase
 
 * A ação **create()** é responsável por criar uma instância que é repassada (retornada) para a visão **create.gsp** (uma página que contém um formulário HTML);
 
-* Quando o formulário é submetido, a ação **save()** valida os dados e caso, tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação;
+* Quando o formulário é submetido, a ação **save()** valida os dados e, caso tenha sucesso, grava a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação **save()** renderiza a visão **create.gsp** novamente para que o usuário corriga os erros encontrados na validação;
 
 * A ação **edit()** é responsável por recuperar uma instância a ser atualizada posteriormente. A instância recuperada é repassada (retornada) para a visão edit.gsp (uma página que contém um formulário HTML);
 
-* Quanto o formulário é submetido o método **update()** valida os dados e caso, tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação update() renderiza a visão **edit.gsp** novamente para que o usuário corriga os erros encontrados na validação; 
+* Quanto o formulário é submetido o método **update()** valida os dados e, caso tenha sucesso, atualiza a instância no banco de dados e redireciona para a ação **index()**. Por outro lado, se os dados são inválidos, a ação update() renderiza a visão **edit.gsp** novamente para que o usuário corriga os erros encontrados na validação; 
 
 * A ação **delete()** remove uma instância do banco de dados através da invocação do método **delete (flush:true)** no objeto a ser removido; e
 
