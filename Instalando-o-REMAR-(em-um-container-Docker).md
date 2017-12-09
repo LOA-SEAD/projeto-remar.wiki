@@ -115,7 +115,17 @@ sendGridApiKey=SENDGRID_API_KEY
 ```
 **Nota**: No código-fonte, presente no repositório, já contempla uma configuração padrão do _recaptchaSecret_ e _sendGridApiKey_. 
 
+
 Caso deseje alterar a configuração padrão, a _recaptchaSecret_ pode ser obtida gratuitamente [neste link](https://www.google.com/recaptcha/intro/index.html) e _sendGridApiKey_ pode ser obtida gratuitamente criando uma conta em https://sendgrid.com.
+
+Em _/source/Docker/_ existe um arquivo chamado **.env.sample**
+
+Crie um outro arquivo com o mesmo conteúdo com o nome **.env**:
+```
+cd $HOME/source/Docker
+cp .env.sample .env
+```
+Dentro de **.env** troque as senhas de acordo com as senhas anteriores.
 
 ## Configuração da utilização do DSpace (opcional)
 Crie o arquivo `/$HOME/source/ProjetoREMAR/grails-app/conf/env-dspace.properties` de acordo com o seu ambiente:
