@@ -79,10 +79,9 @@ sudo bash -c 'echo "unix:///var/run/convoy/convoy.sock" > /etc/docker/plugins/co
 ```
 mkdir $HOME/electron_docker
 mkdir $HOME/volume_docker_remar
-cd $HOME/volume_docker_remar
-wget https://github.com/LOA-SEAD/projeto-remar/blob/master/tools/manager.war?raw=true -O manager.war
 
 ```
+
 ## Criação dos Convoy devices
 ```
 truncate -s 100G $HOME/data.vol
@@ -130,7 +129,7 @@ cp .env.sample .env
 Dentro de **.env** troque as senhas de acordo com as senhas anteriores.
 
 ## Configuração da utilização do DSpace (opcional)
-Crie o arquivo `/$HOME/source/ProjetoREMAR/grails-app/conf/env-dspace.properties` de acordo com o seu ambiente:
+Crie o arquivo `$HOME/source/ProjetoREMAR/grails-app/conf/env-dspace.properties` de acordo com o seu ambiente:
 
 ```
 dspace.mainCommunityId=<ID da comunidade REMAR no DSpace>
@@ -142,9 +141,14 @@ dspace.password=<password do login informado>
 
 ## Compilação da plataforma
 ```
-cd /$HOME/source/ProjetoREMAR
+cd $HOME/source/ProjetoREMAR
 grails war
-cp target/ProjetoREMAR-0.1.war ~/volume_docker_remar/ROOT.war
+```
+
+## Deploy dos arquivos WAR (Web Archive)
+```
+cp target/ProjetoREMAR-0.1.war $HOME/volume_docker_remar/ROOT.war
+cp $HOME/source/tools/manager.war $HOME/volume_docker_remar
 ```
 
 # 4. Execução da plataforma
