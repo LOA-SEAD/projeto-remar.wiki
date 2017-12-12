@@ -77,9 +77,11 @@ sudo bash -c 'echo "unix:///var/run/convoy/convoy.sock" > /etc/docker/plugins/co
 
 ## Criação dos Docker volumes
 ```
-mkdir $HOME/volume_docker_remar
 mkdir $HOME/electron_docker
-(falta acrescentar como obter o manager para volume_docker_remar)
+mkdir $HOME/volume_docker_remar
+cd $HOME/volume_docker_remar
+wget https://github.com/LOA-SEAD/projeto-remar/blob/master/tools/manager.war?raw=true -O manager.war
+
 ```
 ## Criação dos Convoy devices
 ```
