@@ -79,7 +79,6 @@ sudo bash -c 'echo "unix:///var/run/convoy/convoy.sock" > /etc/docker/plugins/co
 ```
 mkdir $HOME/electron_docker
 mkdir $HOME/volume_docker_remar
-
 ```
 
 ## Criação dos Convoy devices
