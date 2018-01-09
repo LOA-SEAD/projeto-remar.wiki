@@ -99,7 +99,7 @@ git clone https://github.com/loa-sead/projeto-remar source
 ```
 cd source
 git submodule init
-git submodule update --recursive
+git submodule update --recursive --remote
 ```
 
 ## Configuração da plataforma
