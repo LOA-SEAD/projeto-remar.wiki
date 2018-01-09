@@ -17,7 +17,7 @@ sudo add-apt-repository ppa:webupd8team/java
 
 sudo apt-get update
 
-sudo apt-get -y install git zip oracle-java8-installer oracle-java8-set-default
+sudo apt-get -y install git curl zip oracle-java8-installer oracle-java8-set-default
 ```
 ## Configuração do JAVA_HOME
 ```
