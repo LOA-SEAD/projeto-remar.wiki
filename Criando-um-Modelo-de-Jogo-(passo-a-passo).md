@@ -910,7 +910,7 @@ Para criar um arquivo war em um projeto Grails, execute o seguinte comando:
 grails war
 ```
 
-Esse arquivo war contém uma aplicação *web* responsável pelas atividades relacionadas às customizações do jogo e deve possuir um diretório denominado **web-app/remar** que contém alguns itens essenciais para o modelo de jogo ser aceito na plataforma REMAR:
+Esse arquivo war contém uma aplicação *web* responsável pelas atividades relacionadas às customizações do jogo e deve possuir um diretório denominado remar que reflete os arquivos encontrados na pasta **web-app/remar** do projeto Grails que contém alguns itens essenciais para o modelo de jogo ser aceito na plataforma REMAR:
 
 * o arquivo **process.json**, que foi discutido anteriormente;
 
